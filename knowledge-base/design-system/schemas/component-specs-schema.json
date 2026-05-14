@@ -1,0 +1,121 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Component Specifications Schema",
+  "description": "Schema for validating component specification structure",
+  "type": "object",
+  "required": ["component", "variants", "properties", "autoLayout"],
+  "properties": {
+    "component": {
+      "type": "string",
+      "description": "Component name (e.g., Button, Input, Card)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Human-readable description of the component"
+    },
+    "variants": {
+      "type": "object",
+      "description": "Component variant definitions",
+      "patternProperties": {
+        "^[a-z]+$": {
+          "type": "object",
+          "description": "Variant group (e.g., size, style, state)",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["enum", "boolean", "number"]
+            },
+            "values": {
+              "type": "array",
+              "items": { "type": "string" }
+            },
+            "default": {
+              "type": ["string", "boolean", "number"]
+            }
+          },
+          "required": ["type"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "properties": {
+      "type": "object",
+      "description": "Component properties/props",
+      "patternProperties": {
+        "^[a-zA-Z]+$": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["string", "number", "boolean", "enum", "element"]
+            },
+            "default": {},
+            "description": { "type": "string" }
+          },
+          "required": ["type"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "autoLayout": {
+      "type": "object",
+      "description": "Auto Layout configuration",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": ["horizontal", "vertical"]
+        },
+        "padding": {
+          "type": "string",
+          "description": "Reference to spacing token"
+        },
+        "gap": {
+          "type": "string",
+          "description": "Reference to spacing token"
+        },
+        "alignment": {
+          "type": "string",
+          "enum": ["start", "center", "end", "stretch"]
+        },
+        "sizing": {
+          "type": "object",
+          "properties": {
+            "width": { "type": "string" },
+            "height": { "type": "string" }
+          }
+        }
+      },
+      "required": ["direction", "padding", "gap"]
+    },
+    "states": {
+      "type": "object",
+      "description": "Component states (hover, disabled, etc.)",
+      "patternProperties": {
+        "^[a-z]+$": {
+          "type": "object",
+          "properties": {
+            "styleOverrides": {
+              "type": "object",
+              "description": "Style changes for this state"
+            }
+          }
+        }
+      }
+    },
+    "figmaMapping": {
+      "type": "object",
+      "description": "Mapping from Figma to code",
+      "properties": {
+        "nodeType": {
+          "type": "string",
+          "enum": ["FRAME", "COMPONENT", "INSTANCE"]
+        },
+        "componentName": { "type": "string" },
+        "propsMapping": {
+          "type": "object",
+          "description": "Figma property to React prop mapping"
+        }
+      }
+    }
+  }
+}

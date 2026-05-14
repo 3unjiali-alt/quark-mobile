@@ -1,0 +1,84 @@
+{
+  "component": "Video",
+  "description": "Video component Code Connect mapping for Figma to React conversion",
+  "figmaComponent": {
+    "nodeType": "COMPONENT_SET",
+    "componentName": "Video",
+    "fileKey": "15jHUHJ7kliyerX4uIaGxo",
+    "nodeId": "0:508"
+  },
+  "reactComponent": {
+    "import": "import { Video } from '@/knowledge-base/components/Video'",
+    "component": "Video"
+  },
+  "propsMapping": {
+    "size": {
+      "figmaProp": "size",
+      "reactProp": "size",
+      "values": {
+        "m": "m",
+        "m2": "m2",
+        "l": "l",
+        "xl": "xl",
+        "xxl": "xxl"
+      }
+    },
+    "videoStyle": {
+      "figmaProp": "videoStyle",
+      "reactProp": "videoStyle",
+      "values": {
+        "strong": "strong",
+        "weak": "weak"
+      }
+    },
+    "scale": {
+      "figmaProp": "scale",
+      "reactProp": "scale",
+      "values": {
+        "3-2": "3-2",
+        "16-9": "16-9",
+        "max": "max"
+      }
+    },
+    "isVideo": {
+      "figmaProp": "isVideo",
+      "reactProp": "isVideo",
+      "type": "boolean"
+    }
+  },
+  "styleMappings": {
+    "sizes": {
+      "3-2": {
+        "m": { "width": 105, "height": 66 },
+        "l": { "width": 134, "height": 89 },
+        "xl": { "width": 163, "height": 109 }
+      },
+      "16-9": {
+        "m": { "width": 110, "height": 62 },
+        "m2": { "width": 138, "height": 78 },
+        "l": { "width": 163, "height": 92 },
+        "xl": { "width": 216, "height": 122 }
+      },
+      "max": {
+        "xl": { "width": 327, "height": 162 },
+        "xxl": { "width": 327, "height": 182 }
+      }
+    },
+    "shadow": {
+      "pic": {
+        "type": "INNER_SHADOW",
+        "color": "rgba(0, 0, 0, 0.04)",
+        "offset": { "x": 0, "y": 0 },
+        "radius": 30,
+        "spread": 0
+      }
+    }
+  },
+  "codeExamples": {
+    "basic": "<Video />",
+    "withSize": "<Video size=\"m\" />",
+    "withStyle": "<Video videoStyle=\"weak\" />",
+    "withScale": "<Video scale=\"16-9\" />",
+    "complex": "<Video size=\"xl\" videoStyle=\"strong\" scale=\"max\" />"
+  }
+}

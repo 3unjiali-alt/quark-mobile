@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>quark-mobile 设计规范实时展示</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <h1 class="app-title">
+                        <i class="fas fa-palette"></i>
+                        quark-mobile 设计规范
+                    </h1>
+                    <div class="app-subtitle">实时同步的设计系统展示平台</div>
+                </div>
+                <div class="status-section">
+                    <div class="status-item" id="connection-status">
+                        <i class="fas fa-circle status-icon"></i>
+                        <span class="status-text">连接中...</span>
+                    </div>
+                    <div class="status-item" id="last-update">
+                        <i class="fas fa-clock"></i>
+                        <span class="status-text">--:--:--</span>
+                    </div>
+                    <div class="status-item" id="spec-count">
+                        <i class="fas fa-file-alt"></i>
+                        <span class="status-text">0 个规范文件</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- 左侧导航 -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h3><i class="fas fa-layer-group"></i> 设计规范</h3>
+                    <button class="refresh-btn" id="refresh-btn" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <nav class="nav-menu">
+                    <ul>
+                        <li class="nav-item active" data-tab="overview">
+                            <i class="fas fa-home"></i>
+                            <span>概览</span>
+                        </li>
+                        <li class="nav-item" data-tab="design-tokens">
+                            <i class="fas fa-palette"></i>
+                            <span>设计令牌</span>
+                        </li>
+                        <li class="nav-item" data-tab="components">
+                            <i class="fas fa-cube"></i>
+                            <span>组件规范</span>
+                        </li>
+                        <li class="nav-item" data-tab="layout-patterns">
+                            <i class="fas fa-th-large"></i>
+                            <span>布局模式</span>
+                        </li>
+                        <li class="nav-item" data-tab="code-mappings">
+                            <i class="fas fa-code"></i>
+                            <span>代码映射</span>
+                        </li>
+                        <li class="nav-item" data-tab="realtime">
+                            <i class="fas fa-bolt"></i>
+                            <span>实时更新</span>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="file-status">
+                        <h4><i class="fas fa-file-code"></i> 监控的文件</h4>
+                        <ul class="file-list" id="file-list">
+                            <li class="file-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>quark-design-tokens.json</span>
+                            </li>
+                            <li class="file-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>quark-component-specs.json</span>
+                            </li>
+                            <li class="file-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>quark-layout-patterns.json</span>
+                            </li>
+                            <li class="file-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span>quark-code-mappings.json</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- 主内容区 -->
+            <main class="content-area">
+                <div class="tab-content active" id="overview">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-home"></i> 系统概览</h2>
+                        <p class="tab-description">quark-mobile 设计系统的实时展示平台</p>
+                    </div>
+                    <div class="overview-grid">
+                        <div class="overview-card">
+                            <div class="card-icon" style="background-color: #4f46e5;">
+                                <i class="fas fa-palette"></i>
+                            </div>
+                            <h3>设计令牌</h3>
+                            <p class="card-count" id="tokens-count">--</p>
+                            <p class="card-desc">颜色、字体、间距等基础样式</p>
+                        </div>
+                        <div class="overview-card">
+                            <div class="card-icon" style="background-color: #10b981;">
+                                <i class="fas fa-cube"></i>
+                            </div>
+                            <h3>组件规范</h3>
+                            <p class="card-count" id="components-count">--</p>
+                            <p class="card-desc">按钮、输入框、卡片等组件</p>
+                        </div>
+                        <div class="overview-card">
+                            <div class="card-icon" style="background-color: #f59e0b;">
+                                <i class="fas fa-th-large"></i>
+                            </div>
+                            <h3>布局模式</h3>
+                            <p class="card-count" id="patterns-count">--</p>
+                            <p class="card-desc">响应式布局和网格系统</p>
+                        </div>
+                        <div class="overview-card">
+                            <div class="card-icon" style="background-color: #ef4444;">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <h3>代码映射</h3>
+                            <p class="card-count" id="mappings-count">--</p>
+                            <p class="card-desc">Figma到代码的转换规则</p>
+                        </div>
+                    </div>
+                    <div class="overview-section">
+                        <h3><i class="fas fa-sync-alt"></i> 实时同步</h3>
+                        <p>当 <code>knowledge_base</code> 目录中的设计规范文件发生变化时，页面将自动更新。</p>
+                        <div class="update-log" id="update-log">
+                            <div class="log-header">
+                                <span>最近更新</span>
+                                <button class="clear-log" id="clear-log">清空</button>
+                            </div>
+                            <div class="log-content" id="log-content">
+                                <div class="log-item">等待更新...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="design-tokens">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-palette"></i> 设计令牌</h2>
+                        <p class="tab-description">颜色、字体、间距、圆角、阴影等设计系统基础样式</p>
+                    </div>
+                    <div class="spec-content" id="design-tokens-content">
+                        <div class="loading-placeholder">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>加载设计令牌数据...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="components">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-cube"></i> 组件规范</h2>
+                        <p class="tab-description">可复用UI组件的设计规范、变体和属性</p>
+                    </div>
+                    <div class="spec-content" id="components-content">
+                        <div class="loading-placeholder">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>加载组件规范数据...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="layout-patterns">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-th-large"></i> 布局模式</h2>
+                        <p class="tab-description">响应式布局、网格系统和间距模式</p>
+                    </div>
+                    <div class="spec-content" id="layout-patterns-content">
+                        <div class="loading-placeholder">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>加载布局模式数据...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="code-mappings">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-code"></i> 代码映射</h2>
+                        <p class="tab-description">Figma设计元素到代码的转换规则和映射关系</p>
+                    </div>
+                    <div class="spec-content" id="code-mappings-content">
+                        <div class="loading-placeholder">
+                            <i class="fas fa-spinner fa-spin"></i>
+                            <p>加载代码映射数据...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab-content" id="realtime">
+                    <div class="tab-header">
+                        <h2><i class="fas fa-bolt"></i> 实时更新</h2>
+                        <p class="tab-description">监控设计规范文件的变化和实时同步状态</p>
+                    </div>
+                    <div class="realtime-content">
+                        <div class="realtime-status">
+                            <h3><i class="fas fa-network-wired"></i> 连接状态</h3>
+                            <div class="status-grid">
+                                <div class="status-card">
+                                    <div class="status-label">WebSocket</div>
+                                    <div class="status-value" id="ws-status">断开连接</div>
+                                </div>
+                                <div class="status-card">
+                                    <div class="status-label">最后更新</div>
+                                    <div class="status-value" id="last-change">--</div>
+                                </div>
+                                <div class="status-card">
+                                    <div class="status-label">已连接时间</div>
+                                    <div class="status-value" id="connected-time">00:00</div>
+                                </div>
+                                <div class="status-card">
+                                    <div class="status-label">更新次数</div>
+                                    <div class="status-value" id="update-count">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="file-monitor">
+                            <h3><i class="fas fa-eye"></i> 文件监控</h3>
+                            <div class="monitor-table">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th>文件名</th>
+                                            <th>状态</th>
+                                            <th>最后修改</th>
+                                            <th>大小</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="file-monitor-table">
+                                        <!-- 动态生成 -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <div class="update-stream">
+                            <h3><i class="fas fa-stream"></i> 实时更新流</h3>
+                            <div class="stream-container" id="update-stream">
+                                <div class="stream-item">
+                                    <i class="fas fa-info-circle"></i>
+                                    <span>等待实时更新...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <footer class="app-footer">
+            <div class="footer-content">
+                <div class="footer-left">
+                    <p>quark-mobile 设计规范实时展示系统</p>
+                    <p class="footer-meta">基于 Figma MCP 智能设计与代码转换流水线</p>
+                </div>
+                <div class="footer-right">
+                    <p>最后更新: <span id="footer-update-time">--:--:--</span></p>
+                    <p>版本: 1.0.0</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

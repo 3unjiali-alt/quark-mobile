@@ -1,0 +1,29 @@
+{
+  "name": "quark-mobile-design-system-knowledge-base",
+  "version": "1.0.0",
+  "description": "Knowledge base for Quark Mobile design system with validation and mapping tools",
+  "main": "scripts/validation-workflow.js",
+  "scripts": {
+    "validate:tokens": "node scripts/validate-schemas.js validate-tokens",
+    "validate:components": "node scripts/validate-schemas.js validate-components",
+    "validate:design": "node scripts/validation-workflow.js validate-design",
+    "generate:prompt": "node scripts/prompt-engine.js generate",
+    "map:node": "node scripts/mapping-parser.js map-node",
+    "test": "node scripts/validation-workflow.js validate-design examples/sample-button-design.json",
+    "sync:figma": "node scripts/auto-sync-figma.js",
+    "sync:tag": "node scripts/auto-sync-figma.js Tag",
+    "sync:tagplay": "node scripts/auto-sync-figma.js TagPlay"
+  },
+  "dependencies": {
+    "ajv": "^8.12.0"
+  },
+  "keywords": [
+    "design-system",
+    "figma",
+    "validation",
+    "mapping",
+    "prompt-engine"
+  ],
+  "author": "Quark Mobile Team",
+  "license": "MIT"
+}

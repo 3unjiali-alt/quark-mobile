@@ -1,0 +1,188 @@
+{
+  "nodeTypeMappings": {
+    "FRAME": {
+      "react": {
+        "component": "div",
+        "props": {
+          "className": "styles.container"
+        }
+      },
+      "html": {
+        "element": "div",
+        "classes": ["container"]
+      }
+    },
+    "TEXT": {
+      "react": {
+        "component": "span",
+        "props": {
+          "className": "styles.text"
+        }
+      },
+      "html": {
+        "element": "span",
+        "classes": ["text"]
+      }
+    },
+    "RECTANGLE": {
+      "react": {
+        "component": "div",
+        "props": {
+          "className": "styles.rectangle"
+        }
+      },
+      "html": {
+        "element": "div",
+        "classes": ["rectangle"]
+      }
+    },
+    "COMPONENT": {
+      "react": {
+        "component": "ComponentName",
+        "props": {}
+      },
+      "html": {
+        "element": "div",
+        "classes": ["component"]
+      }
+    },
+    "INSTANCE": {
+      "react": {
+        "component": "ComponentName",
+        "props": {}
+      },
+      "html": {
+        "element": "div",
+        "classes": ["instance"]
+      }
+    }
+  },
+
+  "autoLayoutMappings": {
+    "direction": {
+      "HORIZONTAL": "flex-direction: row",
+      "VERTICAL": "flex-direction: column"
+    },
+    "alignment": {
+      "MIN": "flex-start",
+      "CENTER": "center",
+      "MAX": "flex-end",
+      "STRETCH": "stretch"
+    },
+    "sizing": {
+      "FILL": "width: 100%",
+      "FIXED": "width: auto",
+      "HUG": "width: fit-content"
+    }
+  },
+
+  "propertyMappings": {
+    "figmaToReact": {
+      "fill": "backgroundColor",
+      "stroke": "borderColor",
+      "strokeWeight": "borderWidth",
+      "cornerRadius": "borderRadius",
+      "opacity": "opacity",
+      "visible": "display"
+    },
+    "figmaToCSS": {
+      "fill": "background-color",
+      "stroke": "border-color",
+      "strokeWeight": "border-width",
+      "cornerRadius": "border-radius",
+      "opacity": "opacity",
+      "visible": "visibility"
+    }
+  },
+
+  "componentMappings": {
+    "Button": {
+      "figmaComponentName": "Button",
+      "reactComponent": "Button",
+      "propsMapping": {
+        "variant": "variant",
+        "size": "size",
+        "disabled": "disabled",
+        "loading": "loading"
+      }
+    },
+    "Input": {
+      "figmaComponentName": "Input",
+      "reactComponent": "Input",
+      "propsMapping": {
+        "style": "variant",
+        "status": "state",
+        "placeholder": "placeholder"
+      }
+    },
+    "Tag": {
+      "figmaComponentName": "Tag",
+      "reactComponent": "Tag",
+      "propsMapping": {
+        "size": "size",
+        "type": "variant",
+        "color": "color",
+        "text": "children",
+        "icon": "icon",
+        "showIcon": "showIcon"
+      }
+    },
+    "TabPlay": {
+      "figmaComponentName": "TabPlay",
+      "reactComponent": "TabPlay",
+      "propsMapping": {
+        "size": "size",
+        "icon": "icon",
+        "time": "time"
+      }
+    },
+    "Tabs": {
+      "figmaComponentName": "Tabs",
+      "reactComponent": "Tabs",
+      "propsMapping": {
+        "num": "num",
+        "type": "type",
+        "welling": "welling",
+        "justifyContent": "justifyContent"
+      }
+    },
+    "GrayButtonGroup": {
+      "figmaComponentName": "GrayBtn",
+      "reactComponent": "GrayButtonGroup",
+      "propsMapping": {
+        "size": "size",
+        "show3": "show3",
+        "show4": "show4",
+        "show5": "show5",
+        "justifyContent": "justifyContent"
+      }
+    },
+    "Icon": {
+      "figmaComponentName": "Icon",
+      "reactComponent": "Icon",
+      "propsMapping": {
+        "name": "name",
+        "size": "size",
+        "color": "color"
+      }
+    }
+  },
+
+  "styleTokenMappings": {
+    "colors": {
+      "figmaPattern": "^color/",
+      "reactPattern": "var(--color-{name})",
+      "cssPattern": "var(--color-{name})"
+    },
+    "spacing": {
+      "figmaPattern": "^spacing/",
+      "reactPattern": "var(--spacing-{name})",
+      "cssPattern": "var(--spacing-{name})"
+    },
+    "radius": {
+      "figmaPattern": "^radius/",
+      "reactPattern": "var(--radius-{name})",
+      "cssPattern": "var(--radius-{name})"
+    }
+  }
+}

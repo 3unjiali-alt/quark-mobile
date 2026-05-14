@@ -1,0 +1,97 @@
+{
+  "card": {
+    "name": "Card",
+    "description": "Container for grouping related content with border and shadow",
+    "keywords": ["card", "container", "box", "panel"],
+    "structure": {
+      "type": "FRAME",
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": "spacing/4",
+        "gap": "spacing/3",
+        "alignment": "stretch"
+      },
+      "styles": {
+        "backgroundColor": "color/bg/primary",
+        "borderRadius": "radius/lg",
+        "borderColor": "color/border/default",
+        "borderWidth": 1
+      }
+    }
+  },
+  "form": {
+    "name": "Form",
+    "description": "Vertical layout for form inputs and labels",
+    "keywords": ["form", "input", "field", "login", "signup"],
+    "structure": {
+      "type": "FRAME",
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": "spacing/0",
+        "gap": "spacing/4",
+        "alignment": "stretch"
+      }
+    }
+  },
+  "grid": {
+    "name": "Grid",
+    "description": "Multi-column layout for displaying items in a grid",
+    "keywords": ["grid", "list", "gallery", "items"],
+    "structure": {
+      "type": "FRAME",
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": "spacing/0",
+        "gap": "spacing/4",
+        "alignment": "stretch"
+      }
+    }
+  },
+  "header": {
+    "name": "Header",
+    "description": "Top navigation bar with title and actions",
+    "keywords": ["header", "navbar", "top", "navigation"],
+    "structure": {
+      "type": "FRAME",
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "padding": "spacing/4",
+        "gap": "spacing/3",
+        "alignment": "CENTER"
+      },
+      "styles": {
+        "backgroundColor": "color/bg/primary",
+        "borderBottomColor": "color/border/default",
+        "borderBottomWidth": 1
+      }
+    }
+  },
+  "stack": {
+    "name": "Stack",
+    "description": "Vertical or horizontal stack of elements with consistent spacing",
+    "keywords": ["stack", "column", "row", "list"],
+    "structure": {
+      "type": "FRAME",
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": "spacing/0",
+        "gap": "spacing/2",
+        "alignment": "stretch"
+      }
+    }
+  },
+  "button-group": {
+    "name": "Button Group",
+    "description": "Group of buttons arranged horizontally or vertically",
+    "keywords": ["button", "group", "actions", "toolbar"],
+    "structure": {
+      "type": "FRAME",
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "padding": "spacing/0",
+        "gap": "spacing/2",
+        "alignment": "CENTER"
+      }
+    }
+  }
+}

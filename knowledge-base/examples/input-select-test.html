@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Input & Select 组件回测页面 · Quark Design</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* 设计令牌 - Design Tokens */
+        :root {
+            /* 颜色令牌 - Colors */
+            --color-bg-primary: #FFFFFF;
+            --color-bg-secondary: #F8F8FA;
+            --color-bg-tertiary: #F3F3F5;
+            --color-bg-button: #F8F8FA;
+
+            --color-text-primary: #0F101E;
+            --color-text-secondary: #0f101e;
+            --color-text-inverse: #FFFFFF;
+            --color-bg-play: rgba(15, 16, 30, 0.4);
+
+            --color-brand-primary: #0D53FF;
+            --color-brand-primary-hover: #0D53FF;
+
+            --color-border-default: #F3F3F5;
+
+            /* 间距令牌 - Spacing */
+            --spacing-0: 0;
+            --spacing-gap-xs: 2px;
+            --spacing-gap-s: 4px;
+            --spacing-gap-m: 8px;
+            --spacing-gap-l: 12px;
+            --spacing-gap-xl-s: 16px;
+            --spacing-gap-xl: 20px;
+            --spacing-gap-xxl: 24px;
+
+            /* 圆角令牌 - Radius */
+            --radius-none: 0;
+            --radius-xxs: 4px;
+            --radius-xs: 6px;
+            --radius-s: 8px;
+            --radius-m: 10px;
+            --radius-l: 16px;
+            --radius-full: 9999px;
+
+            /* 边框令牌 - Borders */
+            --border-width-default: 1px;
+            --border-color-default: var(--color-bg-tertiary);
+
+            /* 字体令牌 - Typography */
+            --typography-body-m-fontFamily: 'PingFang SC', sans-serif;
+            --typography-body-m-fontSize: 14px;
+            --typography-body-m-lineHeight: 22px;
+            --typography-body-m-fontWeight: 600;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f0f2f8;
+            font-family: 'Inter', sans-serif;
+            color: #1a2634;
+            padding: 28px 36px;
+        }
+
+        /* 公用浅色卡片 */
+        .light-card {
+            background: white;
+            border-radius: 0;
+            padding: 24px;
+        }
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .card-header h3 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #1f2e45;
+        }
+        .badge-link {
+            color: #607b96;
+            font-size: 0.7rem;
+            cursor: default;
+        }
+
+        /* Demo Sections */
+        .demo-row {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf2f8;
+        }
+        .demo-row:last-child { border-bottom: none; }
+        .demo-label { min-width: 120px; font-size: 0.85rem; color: #607b96; }
+
+        /* Text Styles */
+        .text-muted {
+            color: #607b96;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Input&Select Component -->
+    <div class="light-card component-content" id="input-select-content">
+        <div class="card-header">
+            <h3>⌨️ Input&Select Component</h3>
+            <span class="badge-link" style="color:#2c9b6b;">Status: Completed</span>
+        </div>
+        <p class="text-muted" style="margin-bottom: 24px;">
+            Input, Select, and Search components with multiple styles and states. Based on Quark design tokens.
+        </p>
+
+        <!-- Tab Navigation -->
+        <div class="tab-navigation" style="display: flex; gap: 8px; margin-bottom: 24px; border-bottom: 1px solid #eef2f6; padding-bottom: 0;">
+            <button class="tab-btn active" data-tab="input" style="padding: 10px 20px; background: none; border: none; border-bottom: 2px solid #0D53FF; color: #0D53FF; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;">
+                ⌨️ Input
+            </button>
+            <button class="tab-btn" data-tab="select" style="padding: 10px 20px; background: none; border: none; border-bottom: 2px solid transparent; color: #62697A; font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;">
+                📋 Select
+            </button>
+            <button class="tab-btn" data-tab="search" style="padding: 10px 20px; background: none; border: none; border-bottom: 2px solid transparent; color: #62697A; font-weight: 500; font-size: 0.9rem; cursor: pointer; transition: all 0.2s;">
+                🔍 Search
+            </button>
+        </div>
+
+        <!-- Input Component Content Start -->
+        <div class="tab-content" id="input-tab" style="display: block;">
+
+        <h4 style="font-size: 0.85rem; color: #607b96; margin-bottom: 12px;">弱标题样式 (weak)</h4>
+        <div class="demo-row">
+            <span class="demo-label">默认 (gray-bg):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center;">
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                    <p style="position: relative; color: rgba(98, 105, 122, 0.6); font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">输入要查询的专业</p>
+                </div>
+                <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">后缀</p>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">输入状态 (gray-bg + input):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center;">
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                    <p style="position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                </div>
+                <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13.6215 12.2056L16.4138 14.9966L15 16.4112L12.2069 13.6195L9.41382 16.4112L8 14.9966L10.7924 12.2056L8 9.41461L9.41382 8L12.2069 10.7917L15 8L16.4138 9.41461L13.6215 12.2056Z" fill="#0F101E"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">完成状态 (gray-bg + down):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center;">
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                    <p style="position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                </div>
+                <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">后缀</p>
+            </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; color: #607b96; margin: 24px 0 12px;">弱标题样式 (line)</h4>
+        <div class="demo-row">
+            <span class="demo-label">默认 (line):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: white; border: 1px solid #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center;">
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                    <p style="position: relative; color: rgba(98, 105, 122, 0.6); font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">输入要查询的专业</p>
+                </div>
+                <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">后缀</p>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">输入状态 (line + input):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: white; border: 1px solid #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center;">
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                    <p style="position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                </div>
+                <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13.6215 12.2056L16.4138 14.9966L15 16.4112L12.2069 13.6195L9.41382 16.4112L8 14.9966L10.7924 12.2056L8 9.41461L9.41382 8L12.2069 10.7917L15 8L16.4138 9.41461L13.6215 12.2056Z" fill="#0F101E"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">完成状态 (line + down):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: white; border: 1px solid #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center;">
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                    <p style="position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                </div>
+                <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">后缀</p>
+            </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; color: #607b96; margin: 24px 0 12px;">强标题样式 (strong)</h4>
+        <div class="demo-row">
+            <span class="demo-label">默认 (gray-bg):</span>
+            <div style="display: flex; align-items: center; gap: 12px; width: 335px;">
+                <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); background: #f8f8fa;">
+                    <p style="flex: 1 0 0; min-width: 1px; position: relative; color: rgba(98, 105, 122, 0.6); font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                    <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">后缀</p>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">输入状态 (gray-bg + input):</span>
+            <div style="display: flex; align-items: center; gap: 12px; width: 335px;">
+                <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); background: #f8f8fa;">
+                    <p style="flex: 1 0 0; min-width: 1px; position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                    <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13.6215 12.2056L16.4138 14.9966L15 16.4112L12.2069 13.6195L9.41382 16.4112L8 14.9966L10.7924 12.2056L8 9.41461L9.41382 8L12.2069 10.7917L15 8L16.4138 9.41461L13.6215 12.2056Z" fill="#0F101E"/>
+                    </svg>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">完成状态 (gray-bg + down):</span>
+            <div style="display: flex; align-items: center; gap: 12px; width: 335px;">
+                <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); background: #f8f8fa;">
+                    <p style="flex: 1 0 0; min-width: 1px; position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                    <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">后缀</p>
+                </div>
+            </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; color: #607b96; margin: 24px 0 12px;">强标题样式 (line)</h4>
+        <div class="demo-row">
+            <span class="demo-label">默认 (line):</span>
+            <div style="display: flex; align-items: center; gap: 12px; width: 335px;">
+                <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); background: white; border: 1px solid #f8f8fa;">
+                    <p style="flex: 1 0 0; min-width: 1px; position: relative; color: rgba(98, 105, 122, 0.6); font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                    <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">后缀</p>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">输入状态 (line + input):</span>
+            <div style="display: flex; align-items: center; gap: 12px; width: 335px;">
+                <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); background: white; border: 1px solid #f8f8fa;">
+                    <p style="flex: 1 0 0; min-width: 1px; position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                    <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13.6215 12.2056L16.4138 14.9966L15 16.4112L12.2069 13.6195L9.41382 16.4112L8 14.9966L10.7924 12.2056L8 9.41461L9.41382 8L12.2069 10.7917L15 8L16.4138 9.41461L13.6215 12.2056Z" fill="#0F101E"/>
+                    </svg>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">完成状态 (line + down):</span>
+            <div style="display: flex; align-items: center; gap: 12px; width: 335px;">
+                <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); background: white; border: 1px solid #f8f8fa;">
+                    <p style="flex: 1 0 0; min-width: 1px; position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">输要查询的专业</p>
+                    <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">后缀</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Input Component Content End -->
+        </div>
+
+        <!-- Select Component Content Start -->
+        <div class="tab-content" id="select-tab" style="display: none;">
+        <h3 style="font-size: 1.1rem; color: #1e2a3a; margin: 0 0 16px;">📋 Select Component</h3>
+        <p class="text-muted" style="margin-bottom: 24px;">
+            Select component with multiple styles and states. Based on Quark design tokens.
+        </p>
+
+        <h4 style="font-size: 0.85rem; color: #607b96; margin-bottom: 12px;">弱标题样式 (weak)</h4>
+        <div class="demo-row">
+            <span class="demo-label">默认 (gray-bg):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center;">
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-weight: 600; font-size: 14px; line-height: 22px;">筛选项</p>
+                </div>
+                <!-- 下箭头图标 (IconDownArrow) -->
+                <div style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.1046 9.08138C4.83675 8.75505 5.06891 8.26416 5.49108 8.26416H18.1506C18.5728 8.26416 18.805 8.75505 18.5371 9.08138L12.2073 16.7933C12.0073 17.037 11.6344 17.037 11.4344 16.7933L5.1046 9.08138Z" fill="#0F101E"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">默认 (line):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: white; border: 1px solid #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center;">
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                    <p style="position: relative; color: #0f101e; font-family: 'PingFang SC'; font-weight: 600; font-size: 14px; line-height: 22px;">筛选项</p>
+                </div>
+                <!-- 下箭头图标 (IconDownArrow) -->
+                <div style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.1046 9.08138C4.83675 8.75505 5.06891 8.26416 5.49108 8.26416H18.1506C18.5728 8.26416 18.805 8.75505 18.5371 9.08138L12.2073 16.7933C12.0073 17.037 11.6344 17.037 11.4344 16.7933L5.1046 9.08138Z" fill="#0F101E"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; color: #607b96; margin: 24px 0 12px;">强标题样式 (strong)</h4>
+        <div class="demo-row">
+            <span class="demo-label">默认 (gray-bg):</span>
+            <div style="display: flex; align-items: center; gap: 12px; width: 335px;">
+                <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); background: #f8f8fa;">
+                    <p style="flex: 1 0 0; min-width: 1px; position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">筛选项</p>
+                    <!-- 下箭头图标 (IconDownArrow) -->
+                    <div style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5.1046 9.08138C4.83675 8.75505 5.06891 8.26416 5.49108 8.26416H18.1506C18.5728 8.26416 18.805 8.75505 18.5371 9.08138L12.2073 16.7933C12.0073 17.037 11.6344 17.037 11.4344 16.7933L5.1046 9.08138Z" fill="#0F101E"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">默认 (line):</span>
+            <div style="display: flex; align-items: center; gap: 12px; width: 335px;">
+                <p style="position: relative; color: #0f101e; white-space: nowrap; font-family: 'PingFang SC'; font-size: 14px; line-height: 22px;">标题标题</p>
+                <div style="display: flex; flex: 1 0 0; gap: 12px; align-items: center; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); background: white; border: 1px solid #f8f8fa;">
+                    <p style="flex: 1 0 0; min-width: 1px; position: relative; font-family: 'PingFang SC'; font-weight: 600; color: #0f101e; font-size: 14px; line-height: 22px;">筛选项</p>
+                    <!-- 下箭头图标 (IconDownArrow) -->
+                    <div style="width: 16px; height: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5.1046 9.08138C4.83675 8.75505 5.06891 8.26416 5.49108 8.26416H18.1506C18.5728 8.26416 18.805 8.75505 18.5371 9.08138L12.2073 16.7933C12.0073 17.037 11.6344 17.037 11.4344 16.7933L5.1046 9.08138Z" fill="#0F101E"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Select Component Content End -->
+        </div>
+
+        <!-- Search Component Content Start -->
+        <div class="tab-content" id="search-tab" style="display: none;">
+        <h3 style="font-size: 1.1rem; color: #1e2a3a; margin: 0 0 16px;">🔍 Search Component</h3>
+        <p class="text-muted" style="margin-bottom: 24px;">
+            Search component with multiple styles and states. Based on Quark design tokens.
+        </p>
+
+        <h4 style="font-size: 0.85rem; color: #607b96; margin-bottom: 12px;">基础搜索框</h4>
+        <div class="demo-row">
+            <span class="demo-label">默认 (gray-bg):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: #f8f8fa;">
+                <p style="flex: 1 0 0; line-height: 22px; font-family: 'PingFang SC'; font-size: 14px; color: rgba(98, 105, 122, 0.6);">
+                    输入提示
+                </p>
+                <!-- 放大镜图标 (IconSearch) -->
+                <div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/>
+                        <path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">输入完成 (down):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: #f8f8fa;">
+                <p style="flex: 1 0 0; line-height: 22px; font-family: 'PingFang SC'; font-weight: 600; font-size: 14px; color: #0f101e;">
+                    输入提示
+                </p>
+                <!-- 放大镜图标 (IconSearch) -->
+                <div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/>
+                        <path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">搜索状态 (search):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 4px; align-items: center; min-width: 0;">
+                    <p style="font-family: 'PingFang SC'; font-weight: 600; line-height: 22px; font-size: 14px; color: #0f101e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        输入提示
+                    </p>
+                    <div style="background: #0d53ff; height: 16px; width: 2px; flex-shrink: 0;"></div>
+                </div>
+                <!-- 删除图标 (IconCloseDelete) -->
+                <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13.6215 12.2056L16.4138 14.9966L15 16.4112L12.2069 13.6195L9.41382 16.4112L8 14.9966L10.7924 12.2056L8 9.41461L9.41382 8L12.2069 10.7917L15 8L16.4138 9.41461L13.6215 12.2056Z" fill="#0F101E"/>
+                    </svg>
+                </div>
+                <!-- 取消文字 -->
+                <p style="font-family: 'PingFang SC'; font-weight: 600; line-height: 22px; font-size: 14px; color: #0f101e; width: 30px; flex-shrink: 0;">
+                    取消
+                </p>
+            </div>
+        </div>
+
+        <h4 style="font-size: 0.85rem; color: #607b96; margin: 24px 0 12px;">线框样式</h4>
+        <div class="demo-row">
+            <span class="demo-label">默认 (line):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: white; border: 1px solid #f8f8fa;">
+                <p style="flex: 1 0 0; line-height: 22px; font-family: 'PingFang SC'; font-size: 14px; color: rgba(98, 105, 122, 0.6);">
+                    输入提示
+                </p>
+                <!-- 放大镜图标 (IconSearch) -->
+                <div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/>
+                        <path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">输入完成 (line + down):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: white; border: 1px solid #f8f8fa;">
+                <p style="flex: 1 0 0; line-height: 22px; font-family: 'PingFang SC'; font-weight: 600; font-size: 14px; color: #0f101e;">
+                    输入提示
+                </p>
+                <!-- 放大镜图标 (IconSearch) -->
+                <div style="width: 24px; height: 24px; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/>
+                        <path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="demo-row">
+            <span class="demo-label">搜索状态 (line + search):</span>
+            <div style="display: flex; align-items: center; gap: 12px; height: 46px; padding: var(--spacing-gap-m); border-radius: var(--radius-xs); width: 335px; background: white; border: 1px solid #f8f8fa;">
+                <div style="display: flex; flex: 1 0 0; gap: 4px; align-items: center; min-width: 0;">
+                    <p style="font-family: 'PingFang SC'; font-weight: 600; line-height: 22px; font-size: 14px; color: #0f101e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                        输入提示
+                    </p>
+                    <div style="background: #0d53ff; height: 16px; width: 2px; flex-shrink: 0;"></div>
+                </div>
+                <!-- 删除图标 (IconCloseDelete) -->
+                <div style="width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13.6215 12.2056L16.4138 14.9966L15 16.4112L12.2069 13.6195L9.41382 16.4112L8 14.9966L10.7924 12.2056L8 9.41461L9.41382 8L12.2069 10.7917L15 8L16.4138 9.41461L13.6215 12.2056Z" fill="#0F101E"/>
+                    </svg>
+                </div>
+                <!-- 取消文字 -->
+                <p style="font-family: 'PingFang SC'; font-weight: 600; line-height: 22px; font-size: 14px; color: #0f101e; width: 30px; flex-shrink: 0;">
+                    取消
+                </p>
+            </div>
+        </div>
+        <!-- Search Component Content End -->
+        </div>
+    </div>
+
+    <script>
+        // Tab switching functionality for Input&Select component
+        function setupTabNavigation() {
+            const tabButtons = document.querySelectorAll('.tab-btn');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const tabName = this.getAttribute('data-tab');
+
+                    // Remove active class from all buttons
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('active');
+                        btn.style.borderBottom = '2px solid transparent';
+                        btn.style.color = '#62697A';
+                        btn.style.fontWeight = '500';
+                    });
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    this.style.borderBottom = '2px solid #0D53FF';
+                    this.style.color = '#0D53FF';
+                    this.style.fontWeight = '600';
+
+                    // Show corresponding tab content
+                    const tabContents = document.querySelectorAll('.tab-content');
+                    tabContents.forEach(content => {
+                        content.style.display = 'none';
+                    });
+
+                    const activeTab = document.getElementById(tabName + '-tab');
+                    if (activeTab) {
+                        activeTab.style.display = 'block';
+                    }
+
+                    // Update URL hash
+                    window.location.hash = 'input-select-' + tabName;
+                });
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setupTabNavigation();
+
+            // Handle URL hash on page load
+            const hash = window.location.hash.substring(1);
+            if (hash && hash.startsWith('input-select-')) {
+                const tabName = hash.replace('input-select-', '');
+                const tabButton = document.querySelector(`.tab-btn[data-tab="${tabName}"]`);
+                if (tabButton) {
+                    tabButton.click();
+                }
+            }
+        });
+    </script>
+</body>
+</html>

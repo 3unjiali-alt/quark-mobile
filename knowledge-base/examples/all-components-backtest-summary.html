@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Quark Design · 组件库回测总览</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+            background-color: #0B0F1C;
+            color: #F3F4F6;
+            line-height: 1.5;
+            padding: 24px;
+        }
+
+        /* 主容器 */
+        .dashboard {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        /* 顶部导航 */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0 24px;
+            border-bottom: 1px solid #1E293B;
+            margin-bottom: 28px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFFFFF 0%, #8B9DC3 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+        .nav-search {
+            background: #13182B;
+            border-radius: 40px;
+            padding: 10px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid #1E293B;
+            color: #8B9DC3;
+            font-size: 0.85rem;
+        }
+        .wallet-badge {
+            background: #13182B;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            border: 1px solid #2D3A5E;
+            color: #8B9DC3;
+        }
+
+        /* 两列布局 */
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+        }
+
+        /* 通用卡片样式 */
+        .card {
+            background: #13182B;
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid #1E293B;
+            margin-bottom: 24px;
+        }
+        .card-title {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #8B9DC3;
+            margin-bottom: 16px;
+        }
+
+        /* 余额区域 */
+        .balance-amount {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 12px 0 20px;
+        }
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+        .btn-primary {
+            background: #10B981;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary:hover {
+            background: #059669;
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid #2D3A5E;
+            color: #F3F4F6;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-outline:hover {
+            border-color: #10B981;
+            color: #10B981;
+        }
+
+        /* 持仓列表 */
+        .balance-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #1E293B;
+        }
+        .balance-item:last-child {
+            border-bottom: none;
+        }
+        .token-name {
+            font-weight: 500;
+        }
+        .token-amount {
+            font-family: monospace;
+            font-weight: 600;
+        }
+        .hint-text {
+            color: #8B9DC3;
+            font-size: 0.75rem;
+            margin-top: 12px;
+        }
+
+        /* 图表模拟 */
+        .chart-container {
+            background: #0F1422;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 20px;
+        }
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        .chart-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .chart-percent {
+            color: #10B981;
+            font-size: 0.9rem;
+        }
+        .simulated-line {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            height: 120px;
+            margin: 20px 0;
+        }
+        .bar {
+            flex: 1;
+            background: #10B981;
+            border-radius: 4px 4px 0 0;
+            height: calc(30% + 10%);
+            opacity: 0.7;
+        }
+        .bar:nth-child(1) { height: 45px; background: #10B981; }
+        .bar:nth-child(2) { height: 62px; }
+        .bar:nth-child(3) { height: 58px; }
+        .bar:nth-child(4) { height: 70px; }
+        .bar:nth-child(5) { height: 85px; }
+        .bar:nth-child(6) { height: 78px; }
+        .bar:nth-child(7) { height: 92px; }
+        .bar:nth-child(8) { height: 88px; }
+        .x-axis {
+            display: flex;
+            justify-content: space-between;
+            color: #6B7280;
+            font-size: 0.7rem;
+            margin-top: 8px;
+        }
+
+        /* 收益统计网格 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .stat-item {
+            background: #0F1422;
+            border-radius: 16px;
+            padding: 16px;
+        }
+        .stat-label {
+            font-size: 0.7rem;
+            color: #8B9DC3;
+        }
+        .stat-number {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-top: 6px;
+        }
+        .positive {
+            color: #10B981;
+        }
+        .progress-ring {
+            margin-top: 12px;
+            height: 4px;
+            background: #1E293B;
+            border-radius: 4px;
+        }
+        .progress-fill {
+            width: 70%;
+            height: 4px;
+            background: #10B981;
+            border-radius: 4px;
+        }
+
+        /* 交易表格 */
+        .transaction-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .transaction-table th {
+            text-align: left;
+            padding: 12px 8px;
+            color: #8B9DC3;
+            font-weight: 500;
+            font-size: 0.7rem;
+            border-bottom: 1px solid #1E293B;
+        }
+        .transaction-table td {
+            padding: 12px 8px;
+            border-bottom: 1px solid #1E293B;
+            font-size: 0.85rem;
+        }
+        .type-badge {
+            background: #1E293B;
+            padding: 4px 10px;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+        .type-transfer { color: #FBBF24; }
+        .type-withdraw { color: #EF4444; }
+
+        /* Quick swap 卡片 */
+        .swap-card {
+            background: #13182B;
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid #2D3A5E;
+            margin-top: 24px;
+        }
+        .swap-row {
+            background: #0F1422;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .swap-input {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            font-weight: 600;
+            width: 120px;
+            outline: none;
+        }
+        .swap-currency {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #1E293B;
+            padding: 6px 12px;
+            border-radius: 40px;
+        }
+        .network-tag {
+            display: inline-flex;
+            gap: 12px;
+            margin-top: 12px;
+            font-size: 0.7rem;
+            color: #8B9DC3;
+        }
+
+        /* Component Grid Styles */
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+
+        .component-card {
+            background: #13182B;
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid #1E293B;
+            transition: all 0.2s ease;
+        }
+
+        .component-card:hover {
+            transform: translateY(-4px);
+            border-color: #2D3A5E;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .component-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .component-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #F3F4F6;
+        }
+
+        .status-badge {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10B981;
+        }
+
+        .status-pending {
+            background: rgba(245, 158, 11, 0.15);
+            color: #F59E0B;
+        }
+
+        .status-not-started {
+            background: rgba(239, 68, 68, 0.15);
+            color: #EF4444;
+        }
+
+        .component-details {
+            font-size: 0.85rem;
+            color: #8B9DC3;
+            margin-bottom: 20px;
+        }
+
+        .component-details p {
+            margin-bottom: 8px;
+        }
+
+        .component-details strong {
+            color: #CBD5E1;
+        }
+
+        .test-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding-top: 16px;
+            border-top: 1px solid #1E293B;
+        }
+
+        .test-links a {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #8B9DC3;
+            text-decoration: none;
+            padding: 8px 14px;
+            background: #0F1422;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .test-links a:hover {
+            background: #1E293B;
+            color: #FFFFFF;
+        }
+
+        /* Section Headers */
+        .section-header {
+            margin: 48px 0 24px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #F3F4F6;
+            margin-bottom: 8px;
+        }
+
+        .section-subtitle {
+            color: #8B9DC3;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid #1E293B;
+            padding: 32px 0;
+            margin-top: 48px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #4B5563;
+        }
+
+        @media (max-width: 1000px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 16px;
+            }
+        }
+
+        /* 动画样式 */
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- 顶部导航栏 -->
+    <div class="navbar">
+        <div class="logo">Quark Design</div>
+        <div class="nav-search">
+            <span>🔍</span> Search components...
+        </div>
+        <div class="wallet-badge">
+            System v2.0 · Backtest
+        </div>
+    </div>
+
+    <!-- 两列核心内容 -->
+    <div class="two-columns">
+        <!-- 左侧列：组件统计与状态 -->
+        <div>
+            <!-- 回测概览卡片 -->
+            <div class="card">
+                <div class="card-title">Backtest Overview</div>
+                <div class="balance-amount" id="completion-rate-display">0%</div>
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="updateComponents()">🔄 Update Status</button>
+                    <button class="btn-outline" onclick="exportData()">📊 Export Data</button>
+                </div>
+                <div style="margin-top: 8px;">
+                    <div class="balance-item">
+                        <span class="token-name">Total Components</span>
+                        <span class="token-amount" id="total-components">0</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="token-name">Completed</span>
+                        <span class="token-amount positive" id="completed-components">0</span>
+                    </div>
+                    <div class="balance-item">
+                        <span class="token-name">In Progress</span>
+                        <span class="token-amount" id="pending-components" style="color: #F59E0B;">0</span>
+                    </div>
+                </div>
+                <div class="hint-text" id="last-updated">Last updated: Never</div>
+            </div>
+
+            <!-- 组件列表卡片 -->
+            <div class="card">
+                <div class="card-title">Component List</div>
+                <div id="component-grid">
+                    <!-- Component cards will be injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧列：图表与数据 -->
+        <div>
+            <!-- 回测进度图表 -->
+            <div class="card">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div>
+                            <div class="card-title" style="margin-bottom: 4px;">Backtest Progress</div>
+                            <div class="chart-value" id="chart-total">9 Components</div>
+                        </div>
+                        <div class="chart-percent" id="chart-percent">+0% Completed</div>
+                    </div>
+                    <!-- 模拟柱状图 -->
+                    <div class="simulated-line" id="chart-bars">
+                        <!-- Bars will be generated by JS -->
+                    </div>
+                    <div class="x-axis" id="chart-xaxis">
+                        <!-- X-axis labels will be generated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- 设计系统规范 -->
+            <div class="card">
+                <div class="card-title">Design System Specs</div>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-label">Design Tokens</div>
+                        <div class="stat-number positive">✓</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Component Specs</div>
+                        <div class="stat-number positive">✓</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Code Connect</div>
+                        <div class="stat-number positive">✓</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-label">Status</div>
+                        <div class="stat-number positive">Ready</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 交易记录表格 (回测记录) -->
+            <div class="card">
+                <div class="card-title">Recent Backtests</div>
+                <table class="transaction-table">
+                    <thead>
+                        <tr><th>Date</th><th>Component</th><th>Status</th><th>Type</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Today</td><td>Button</td><td class="positive">Passed</td><td><span class="type-badge" style="color:#10B981;">Visual</span></td></tr>
+                        <tr><td>Today</td><td>Tag</td><td class="positive">Passed</td><td><span class="type-badge" style="color:#10B981;">Visual</span></td></tr>
+                        <tr><td>Yesterday</td><td>Picture</td><td class="positive">Passed</td><td><span class="type-badge" style="color:#10B981;">Visual</span></td></tr>
+                        <tr><td>Yesterday</td><td>Icon</td><td class="positive">Passed</td><td><span class="type-badge" style="color:#10B981;">Visual</span></td></tr>
+                        <tr><td>2 days ago</td><td>Input</td><td style="color:#F59E0B;">Pending</td><td><span class="type-badge type-transfer">Spec</span></td></tr>
+                        <tr><td>Today</td><td>Tabs</td><td class="positive">Passed</td><td><span class="type-badge" style="color:#10B981;">Visual</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions 卡片 (横跨全宽) -->
+    <div class="swap-card">
+        <div class="card-title" style="margin-bottom: 16px;">Quick Actions</div>
+        <div class="swap-row">
+            <div>View Figma Design</div>
+            <div><input class="swap-input" type="text" placeholder="Node ID..." value="1:2"></div>
+            <div class="swap-currency">🔗 Link</div>
+        </div>
+        <div class="swap-row">
+            <div>Check Code Repo</div>
+            <div><input class="swap-input" type="text" placeholder="Branch..." value="main"></div>
+            <div class="swap-currency">📂 Repo</div>
+        </div>
+        <div class="network-tag">
+            <span>🔗 From 3 networks ● On Lightning</span>
+            <span>🌐 From 2 networks ● 1,250.00 on Magi</span>
+        </div>
+        <button class="btn-primary" style="width: 100%; margin-top: 20px;">Run Full Backtest</button>
+    </div>
+
+    <!-- 底部微文案 (装饰) -->
+    <footer>
+        Quark Design System · Component Backtest Summary | Real-time validation data
+    </footer>
+</div>
+
+<script>
+    // 组件数据 - 更新 testPage 链接到 components-preview.html 的对应分类
+    const components = [
+        {
+            name: 'Button',
+            status: 'completed',
+            description: '按钮组件 - 支持多种尺寸和样式',
+            variants: 'size: XS/S/M/L, style: Default/Primary/Weak/Disable',
+            testPage: 'components-preview.html#button',
+            specFile: 'quark-component-specs.json#button',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-square'
+        },
+        {
+            name: 'Picture',
+            status: 'completed',
+            description: '图片组件 - 支持多种比例和布局',
+            variants: 'aspectRatio: 7种, size: 9种, layout: 6种',
+            testPage: 'components-preview.html#picture',
+            specFile: 'quark-component-specs.json#image',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-image'
+        },
+        {
+            name: 'Video',
+            status: 'completed',
+            description: '视频组件 - 支持多种尺寸、样式和比例变体，包含时间 duration 标签',
+            variants: 'size: m/m2/l/xl/xxl, videoStyle: strong/weak',
+            testPage: 'file:///Users/3un/Desktop/vs%20code(quark)/knowledge-base/examples/components-preview.html#video',
+            specFile: 'quark-component-specs.json#video',
+            lastUpdated: '2026-04-17',
+            icon: 'fa-video'
+        },
+        {
+            name: 'Tag',
+            status: 'completed',
+            description: '标签组件 - 支持颜色和类型变体',
+            variants: 'size: s/m, color: 8种, type: weak/strong/number/tagplay',
+            testPage: 'components-preview.html#tag',
+            specFile: 'quark-component-specs.json#tag',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-tags'
+        },
+        {
+            name: 'Icon',
+            status: 'completed',
+            description: '图标组件 - 从 Figma 图标库导入',
+            variants: 'size: XS/S/M/L, style: 5种',
+            testPage: 'components-preview.html#icon',
+            specFile: 'quark-component-specs.json#icon',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-icons'
+        },
+        {
+            name: 'Input&Select',
+            status: 'completed',
+            description: '输入框、选择器和搜索组件',
+            variants: 'Input: style: Gray-bg/Line, status: Default/Input/Down; Select: style: Default, status: Default/Selected/Disabled; Search: style: Default, status: Default/Focus',
+            testPage: 'components-preview.html#input-select',
+            specFile: 'quark-component-specs.json#input-select',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-keyboard'
+        },
+        {
+            name: 'Gray Button Group',
+            status: 'completed',
+            description: '灰色按钮组组件',
+            variants: 'style: Default, count: 2-5',
+            testPage: 'components-preview.html#gray-button-group',
+            specFile: 'quark-component-specs.json#gray-button-group',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-th'
+        },
+        {
+            name: 'Tab',
+            status: 'completed',
+            description: '标签页组件',
+            variants: 'style: Default/Underline, position: Top',
+            testPage: 'components-preview.html#tab',
+            specFile: 'quark-component-specs.json#tab',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-folder'
+        },
+        {
+            name: 'Text-img',
+            status: 'completed',
+            description: '文本图片组件',
+            variants: 'style: Default, layout: Horizontal/Vertical',
+            testPage: 'components-preview.html#text-img',
+            specFile: 'quark-component-specs.json#text-image',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-images'
+        },
+        {
+            name: 'Drop down filtering',
+            status: 'completed',
+            description: '下拉筛选组件',
+            variants: 'style: Default, options: Multiple/Single',
+            testPage: 'components-preview.html#dropdown-filter',
+            specFile: 'quark-component-specs.json#dropdown-filter',
+            lastUpdated: '2026-04-16',
+            icon: 'fa-filter'
+        },
+        {
+            name: 'Tabs',
+            status: 'completed',
+            description: '标签页组件 - 支持 2-5 个标签页的等分布局',
+            variants: 'num: 2/3/4/5, type: tab, welling: true/false, justifyContent: equal-division',
+            testPage: 'tabs-backtest.html',
+            specFile: 'quark-component-specs.json#tabs',
+            lastUpdated: '2026-04-17',
+            icon: 'fa-folder'
+        }
+    ];
+
+    // 渲染组件列表
+    function renderComponents() {
+        const grid = document.getElementById('component-grid');
+        grid.innerHTML = '';
+
+        components.forEach(component => {
+            const card = document.createElement('div');
+            card.className = 'component-card';
+            card.style.marginBottom = '16px';
+            card.style.padding = '16px';
+
+            const statusClass = component.status === 'completed' ? 'status-completed' :
+                               component.status === 'pending' ? 'status-pending' : 'status-not-started';
+            const statusText = component.status === 'completed' ? 'Completed' :
+                              component.status === 'pending' ? 'Pending' : 'Not Started';
+
+            let linksHtml = '';
+            if (component.testPage) {
+                linksHtml += `<a href="${component.testPage}" target="_blank">View Test</a>`;
+            }
+            linksHtml += `<a href="../design-system/${component.specFile}" target="_blank">Specs</a>`;
+
+            card.innerHTML = `
+                <div class="component-header">
+                    <div class="component-name">
+                        <i class="fas ${component.icon}" style="margin-right: 8px; color: #8B9DC3;"></i>
+                        ${component.name}
+                    </div>
+                    <span class="status-badge ${statusClass}">${statusText}</span>
+                </div>
+                <div class="component-details">
+                    <p>${component.description}</p>
+                </div>
+                <div class="test-links">
+                    ${linksHtml}
+                </div>
+            `;
+
+            grid.appendChild(card);
+        });
+
+        // 更新统计
+        updateStats();
+    }
+
+    // 更新统计信息
+    function updateStats() {
+        const total = components.length;
+        const completed = components.filter(c => c.status === 'completed').length;
+        const pending = components.filter(c => c.status === 'pending').length;
+        const rate = Math.round((completed / total) * 100);
+
+        document.getElementById('total-components').textContent = total;
+        document.getElementById('completed-components').textContent = completed;
+        document.getElementById('pending-components').textContent = pending;
+        document.getElementById('completion-rate-display').textContent = rate + '%';
+        document.getElementById('chart-percent').textContent = '+' + rate + '% Completed';
+        document.getElementById('chart-total').textContent = total + ' Components';
+
+        // 更新图表
+        const chartBars = document.getElementById('chart-bars');
+        chartBars.innerHTML = '';
+        components.forEach(comp => {
+            const bar = document.createElement('div');
+            bar.className = 'bar';
+            bar.style.height = comp.status === 'completed' ? '80%' : '30%';
+            bar.style.background = comp.status === 'completed' ? '#10B981' : '#F59E0B';
+            chartBars.appendChild(bar);
+        });
+
+        // 更新X轴标签
+        const chartXAxis = document.getElementById('chart-xaxis');
+        chartXAxis.innerHTML = '';
+        components.forEach(comp => {
+            const label = document.createElement('span');
+            label.textContent = comp.name;
+            label.style.fontSize = '0.65rem'; // 调整字体大小以适应更多组件
+            chartXAxis.appendChild(label);
+        });
+    }
+
+    // 更新组件状态（模拟从服务器获取最新状态）
+    function updateComponents() {
+        const updateBtn = document.querySelector('.btn-primary');
+        const originalText = updateBtn.innerHTML;
+        updateBtn.innerHTML = '⏳ Updating...';
+        updateBtn.disabled = true;
+
+        // 模拟API调用延迟
+        setTimeout(() => {
+            // 这里可以添加实际的API调用来获取最新状态
+            // 目前只是更新最后更新时间
+            const now = new Date();
+            const timeString = now.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+            document.getElementById('last-updated').textContent = 'Last updated: ' + timeString;
+
+            // 恢复按钮状态
+            updateBtn.innerHTML = originalText;
+            updateBtn.disabled = false;
+
+            // 显示更新完成提示
+            showNotification('Component status updated successfully!');
+        }, 1000);
+    }
+
+    // 导出数据功能
+    function exportData() {
+        const data = {
+            components: components,
+            summary: {
+                total: components.length,
+                completed: components.filter(c => c.status === 'completed').length,
+                pending: components.filter(c => c.status === 'pending').length,
+                lastUpdated: document.getElementById('last-updated').textContent
+            }
+        };
+
+        const dataStr = JSON.stringify(data, null, 2);
+        const dataBlob = new Blob([dataStr], { type: 'application/json' });
+        const url = URL.createObjectURL(dataBlob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'component-backtest-summary.json';
+        link.click();
+        URL.revokeObjectURL(url);
+
+        showNotification('Data exported successfully!');
+    }
+
+    // 显示通知提示
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.style.cssText = `
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #10B981;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        `;
+        notification.textContent = message;
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            notification.style.animation = 'slideOut 0.3s ease';
+            setTimeout(() => notification.remove(), 300);
+        }, 2000);
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+        renderComponents();
+        // 设置初始的最后更新时间
+        const now = new Date();
+        const timeString = now.toLocaleString('zh-CN', {
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit',
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+        document.getElementById('last-updated').textContent = 'Last updated: ' + timeString;
+    });
+</script>
+</body>
+</html>

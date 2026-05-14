@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-04-02T04:29:37.126Z",
+  "structure": {
+    "design_tokens": "design-tokens.json",
+    "component_specs": "component_specs.json",
+    "layout_patterns": "layout-patterns.json",
+    "code_mappings": "code_mappings.json",
+    "prompts": {
+      "system": "prompts/system-prompt.md",
+      "component": "prompts/component_generation.md",
+      "layout": "prompts/layout_generation.md"
+    }
+  },
+  "actions": [
+    "Created: component_specs.json (merged 2 components)",
+    "Renamed: component-prompt.md → component_generation.md",
+    "Renamed: layout-prompt.md → layout_generation.md",
+    "Copied: figma-to-code-mappings.json → code_mappings.json"
+  ]
+}

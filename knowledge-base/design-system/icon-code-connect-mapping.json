@@ -1,0 +1,111 @@
+{
+  "figmaFileKey": "15jHUHJ7kliyerX4uIaGxo",
+  "componentType": "Icon",
+  "description": "Quark Mobile Icon Component - Code Connect Mappings",
+  "sizeSystem": {
+    "XS": { "px": 14, "name": "xs", "containers": ["14,left", "14,right"] },
+    "S": { "px": 16, "name": "s", "containers": ["16,left", "16,right"] },
+    "M": { "px": 20, "name": "m", "containers": ["20,left", "20,right"] },
+    "L": { "px": 24, "name": "l", "containers": [] }
+  },
+  "codeConnectMappings": [
+    {
+      "figmaNodeId": "66:10266",
+      "figmaComponentName": "IconCircleFillPlaySOne",
+      "codeComponentName": "IconCircleFillPlaySOne",
+      "codeComponentPath": "knowledge-base/low-code/IconCircleFillPlaySOne.tsx",
+      "propsMapping": {
+        "size": {
+          "figmaProp": "size",
+          "codeProp": "size",
+          "values": {
+            "S": "s",
+            "M": "m"
+          }
+        },
+        "color": {
+          "figmaProp": "fill",
+          "codeProp": "color",
+          "defaultValue": "#0F101E"
+        }
+      }
+    },
+    {
+      "figmaNodeId": "66:10257",
+      "figmaComponentName": "IconCircleFillFireS",
+      "codeComponentName": "iconCircleFillFireS",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconCircleFillFireS"
+    },
+    {
+      "figmaNodeId": "66:10253",
+      "figmaComponentName": "IconAngleDownFillS",
+      "codeComponentName": "iconAngleDownFillS",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconAngleDownFillS"
+    },
+    {
+      "figmaNodeId": "66:10254",
+      "figmaComponentName": "IconAngleFillDecreaseS",
+      "codeComponentName": "iconAngleFillDecreaseS",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconAngleFillDecreaseS"
+    },
+    {
+      "figmaNodeId": "66:10256",
+      "figmaComponentName": "IconIncrease",
+      "codeComponentName": "iconIncrease",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconIncrease"
+    },
+    {
+      "figmaNodeId": "66:10263",
+      "figmaComponentName": "IconPlayFill",
+      "codeComponentName": "iconPlayFill",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconPlayFill"
+    },
+    {
+      "figmaNodeId": "66:10259",
+      "figmaComponentName": "IconCircleFillLocationS",
+      "codeComponentName": "iconCircleFillLocationS",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconCircleFillLocationS"
+    },
+    {
+      "figmaNodeId": "66:10043",
+      "figmaComponentName": "IconCircleFillCloseCS",
+      "codeComponentName": "iconCircleFillCloseCS",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconCircleFillCloseCS"
+    },
+    {
+      "figmaNodeId": "66:10264",
+      "figmaComponentName": "IconCircleFillClockS",
+      "codeComponentName": "iconCircleFillClockS",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconCircleFillClockS"
+    },
+    {
+      "figmaNodeId": "66:10265",
+      "figmaComponentName": "IconCircleFillPhoneS",
+      "codeComponentName": "iconCircleFillPhoneS",
+      "codeComponentPath": "knowledge-base/components/icon-registry.ts",
+      "registryKey": "iconCircleFillPhoneS"
+    }
+  ],
+  "sizeContainerMappings": {
+    "0:440": { "name": "20,left", "size": "M", "alignment": "left", "width": 20, "height": 20 },
+    "0:441": { "name": "20,right", "size": "M", "alignment": "right", "width": 20, "height": 20 },
+    "0:442": { "name": "16,left", "size": "S", "alignment": "left", "width": 16, "height": 16 },
+    "0:443": { "name": "16,right", "size": "S", "alignment": "right", "width": 16, "height": 16 },
+    "0:444": { "name": "14,left", "size": "XS", "alignment": "left", "width": 14, "height": 14 },
+    "0:445": { "name": "14,right", "size": "XS", "alignment": "right", "width": 14, "height": 14 }
+  },
+  "iconCategories": {
+    "双色": 40,
+    "单色": 8,
+    "组合": 4,
+    "基础图标": 96
+  }
+}

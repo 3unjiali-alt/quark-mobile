@@ -1,0 +1,29 @@
+加载设计规范文件...
+✓ 已加载: quark-design-tokens.json
+✓ 已加载: quark-component-specs.json
+✓ 已加载: quark-layout-patterns.json
+✓ 已加载: quark-code-mappings.json
+WebSocket 服务器启动在端口: 8080
+开始监控设计规范文件变化...
+监控目录: /Users/3un/Desktop/vs code(quark)/knowledge-base
+
+🎯 设计规范实时监控系统已启动
+📁 监控的文件:
+  - quark-design-tokens.json
+  - quark-component-specs.json
+  - quark-layout-patterns.json
+  - quark-code-mappings.json
+🌐 实时更新地址: ws://localhost:8080
+📊 已连接的客户端: 0
+🚀 HTTP 服务器启动在 http://localhost:3000
+📊 设计规范 API: http://localhost:3000/api/specs
+🔗 WebSocket: ws://localhost:8080
+🖥️  实时预览: http://localhost:3000
+🔗 新的客户端连接
+🔗 新的客户端连接
+❌ 客户端断开连接
+🔗 新的客户端连接
+❌ 客户端断开连接
+🔗 新的客户端连接
+❌ 客户端断开连接
+🔗 新的客户端连接

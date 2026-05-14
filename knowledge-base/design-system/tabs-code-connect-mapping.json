@@ -1,0 +1,86 @@
+{
+  "component": "Tabs",
+  "description": "Tabs component Code Connect mapping for Figma to React conversion, supporting 2-5 tabs with equal division layout",
+  "figmaComponent": {
+    "nodeType": "COMPONENT",
+    "componentName": "Text",
+    "fileKey": "15jHUHJ7kliyerX4uIaGxo",
+    "nodeId": "120-11727"
+  },
+  "reactComponent": {
+    "import": "import { Tabs } from '@/components/Tabs'",
+    "component": "Tabs"
+  },
+  "propsMapping": {
+    "num": {
+      "figmaProp": "num",
+      "reactProp": "num",
+      "values": {
+        "2": "2",
+        "3": "3",
+        "4": "4",
+        "5": "5"
+      }
+    },
+    "type": {
+      "figmaProp": "type",
+      "reactProp": "type",
+      "values": {
+        "tab": "tab"
+      }
+    },
+    "welling": {
+      "figmaProp": "welling",
+      "reactProp": "welling",
+      "type": "boolean",
+      "default": true
+    },
+    "justifyContent": {
+      "figmaProp": "justifyContent",
+      "reactProp": "justifyContent",
+      "values": {
+        "equal-division": "equal-division"
+      }
+    }
+  },
+  "autoLayoutMappings": {
+    "direction": "HORIZONTAL",
+    "padding": "spacing/gap-xs",
+    "gap": "spacing/gap-s",
+    "alignment": "CENTER",
+    "css": {
+      "display": "flex",
+      "flexDirection": "row",
+      "padding": "var(--spacing-gap-xs)",
+      "gap": "var(--spacing-gap-s)",
+      "alignItems": "center",
+      "width": "100%",
+      "height": "fit-content"
+    }
+  },
+  "states": {
+    "default": {
+      "styleOverrides": {}
+    },
+    "active": {
+      "styleOverrides": {
+        "backgroundColor": "color/bg/primary",
+        "textColor": "color/brand/primary"
+      },
+      "css": {
+        "backgroundColor": "#FFFFFF",
+        "color": "#0D53FF"
+      }
+    }
+  },
+  "codeExamples": {
+    "basic5Tabs": "<Tabs tabs={tabs} num=\"5\" />",
+    "basic4Tabs": "<Tabs tabs={tabs} num=\"4\" />",
+    "basic3Tabs": "<Tabs tabs={tabs} num=\"3\" />",
+    "basic2Tabs": "<Tabs tabs={tabs} num=\"2\" />",
+    "withActiveKey": "<Tabs tabs={tabs} activeKey=\"tab1\" num=\"5\" />",
+    "withoutWelling": "<Tabs tabs={tabs} num=\"5\" welling={false} />",
+    "withOnChange": "<Tabs tabs={tabs} num=\"5\" onChange={(key) => console.log(key)} />",
+    "figmaExample": "<Text num=\"5\" type=\"tab\" welling=\"true\" justifyContent=\"equal-division\" />"
+  }
+}

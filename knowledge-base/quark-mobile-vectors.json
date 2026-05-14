@@ -1,0 +1,1281 @@
+{
+  "metadata": {
+    "name": "quark-mobile-design-system-vectors",
+    "version": "1.0.0",
+    "generatedAt": "2026-04-01T05:18:26.798Z",
+    "totalVectors": 47
+  },
+  "vectors": {
+    "colors": [
+      {
+        "id": "color-brand-primary",
+        "token": "color/brand/primary",
+        "type": "color",
+        "category": "primary",
+        "value": "#0D53FF",
+        "vector": [
+          0.050980392156862744,
+          0.3254901960784314,
+          1,
+          0.025490196078431372,
+          0.1627450980392157,
+          0.5,
+          0.15098039215686276,
+          0.4254901960784314,
+          1.1
+        ],
+        "metadata": {
+          "description": "主要品牌颜色，用于按钮、链接等重要元素",
+          "keywords": [
+            "主要",
+            "主色",
+            "primary",
+            "蓝色",
+            "按钮"
+          ],
+          "usage": [
+            "按钮背景",
+            "链接颜色",
+            "强调文本"
+          ]
+        }
+      },
+      {
+        "id": "color-brand-primary-hover",
+        "token": "color/brand/primary-hover",
+        "type": "color",
+        "category": "primary",
+        "value": "#003AE6",
+        "vector": [
+          0,
+          0.22745098039215686,
+          0.9019607843137255,
+          0,
+          0.11372549019607843,
+          0.45098039215686275,
+          0.1,
+          0.32745098039215687,
+          1.0019607843137255
+        ],
+        "metadata": {
+          "description": "主要品牌颜色的悬停状态",
+          "keywords": [
+            "悬停",
+            "hover",
+            "主要悬停"
+          ],
+          "usage": [
+            "按钮背景",
+            "链接颜色",
+            "强调文本"
+          ]
+        }
+      },
+      {
+        "id": "color-brand-primary-active",
+        "token": "color/brand/primary-active",
+        "type": "color",
+        "category": "primary",
+        "value": "#0020CC",
+        "vector": [
+          0,
+          0.12549019607843137,
+          0.8,
+          0,
+          0.06274509803921569,
+          0.4,
+          0.1,
+          0.22549019607843138,
+          0.9
+        ],
+        "metadata": {
+          "description": "主要品牌颜色的激活状态",
+          "keywords": [
+            "激活",
+            "active",
+            "主要激活"
+          ],
+          "usage": [
+            "按钮背景",
+            "链接颜色",
+            "强调文本"
+          ]
+        }
+      },
+      {
+        "id": "color-bg-primary",
+        "token": "color/bg/primary",
+        "type": "color",
+        "category": "neutral",
+        "value": "#FFFFFF",
+        "vector": [
+          1,
+          1,
+          1,
+          0.5,
+          0.5,
+          0.5,
+          1.1,
+          1.1,
+          1.1
+        ],
+        "metadata": {
+          "description": "纯白色，用于背景",
+          "keywords": [
+            "白色",
+            "背景",
+            "white"
+          ],
+          "usage": [
+            "背景色",
+            "边框颜色",
+            "文字颜色"
+          ]
+        }
+      },
+      {
+        "id": "color-bg-secondary",
+        "token": "color/bg/secondary",
+        "type": "color",
+        "category": "neutral",
+        "value": "#F8F8FA",
+        "vector": [
+          0.9725490196078431,
+          0.9725490196078431,
+          0.9803921568627451,
+          0.48627450980392156,
+          0.48627450980392156,
+          0.49019607843137253,
+          1.072549019607843,
+          1.072549019607843,
+          1.080392156862745
+        ],
+        "metadata": {
+          "description": "浅灰色，用于次要背景",
+          "keywords": [
+            "浅灰",
+            "secondary",
+            "gray"
+          ],
+          "usage": [
+            "背景色",
+            "边框颜色",
+            "文字颜色"
+          ]
+        }
+      },
+      {
+        "id": "color-bg-tertiary",
+        "token": "color/bg/tertiary",
+        "type": "color",
+        "category": "neutral",
+        "value": "#DADADA",
+        "vector": [
+          0.8549019607843137,
+          0.8549019607843137,
+          0.8549019607843137,
+          0.42745098039215684,
+          0.42745098039215684,
+          0.42745098039215684,
+          0.9549019607843137,
+          0.9549019607843137,
+          0.9549019607843137
+        ],
+        "metadata": {
+          "description": "中性颜色",
+          "keywords": [
+            "中性",
+            "灰色"
+          ],
+          "usage": [
+            "背景色",
+            "边框颜色",
+            "文字颜色"
+          ]
+        }
+      },
+      {
+        "id": "color-text-secondary",
+        "token": "color/text/secondary",
+        "type": "color",
+        "category": "neutral",
+        "value": "#62697A",
+        "vector": [
+          0.6705882352941176,
+          0.6705882352941176,
+          0.6705882352941176,
+          0.3352941176470588,
+          0.3352941176470588,
+          0.3352941176470588,
+          0.7705882352941176,
+          0.7705882352941176,
+          0.7705882352941176
+        ],
+        "metadata": {
+          "description": "次要文字颜色",
+          "keywords": [
+            "中性",
+            "灰色",
+            "secondary",
+            "文字"
+          ],
+          "usage": [
+            "次要文字",
+            "辅助文本"
+          ]
+        }
+      },
+      {
+        "id": "color-text-secondary",
+        "token": "color/text/secondary",
+        "type": "color",
+        "category": "neutral",
+        "value": "#62697A",
+        "vector": [
+          0.3843137254901961,
+          0.4117647058823529,
+          0.47843137254901963,
+          0.19215686274509805,
+          0.20588235294117646,
+          0.23921568627450981,
+          0.48431372549019613,
+          0.5117647058823529,
+          0.5784313725490197
+        ],
+        "metadata": {
+          "description": "深灰色，用于次要文字",
+          "keywords": [
+            "深灰",
+            "文字",
+            "text"
+          ],
+          "usage": [
+            "背景色",
+            "边框颜色",
+            "文字颜色"
+          ]
+        }
+      },
+      {
+        "id": "color-text-primary",
+        "token": "color/text/primary",
+        "type": "color",
+        "category": "neutral",
+        "value": "#0F101E",
+        "vector": [
+          0.24313725490196078,
+          0.25882352941176473,
+          0.3411764705882353,
+          0.12156862745098039,
+          0.12941176470588237,
+          0.17058823529411765,
+          0.3431372549019608,
+          0.35882352941176476,
+          0.4411764705882353
+        ],
+        "metadata": {
+          "description": "主要文字颜色",
+          "keywords": [
+            "主要",
+            "文字",
+            "primary",
+            "text"
+          ],
+          "usage": [
+            "主要文字",
+            "标题文字"
+          ]
+        }
+      },
+      {
+        "id": "color-text-primary-dark",
+        "token": "color/text/primary",
+        "type": "color",
+        "category": "neutral",
+        "value": "#333333",
+        "vector": [
+          0.2,
+          0.2,
+          0.2,
+          0.1,
+          0.1,
+          0.1,
+          0.30000000000000004,
+          0.30000000000000004,
+          0.30000000000000004
+        ],
+        "metadata": {
+          "description": "深色文字颜色",
+          "keywords": [
+            "深色",
+            "文字",
+            "dark"
+          ],
+          "usage": [
+            "主要文字",
+            "标题文字"
+          ]
+        }
+      },
+      {
+        "id": "color-text-primary-darker",
+        "token": "color/text/primary",
+        "type": "color",
+        "category": "neutral",
+        "value": "#1A1A1A",
+        "vector": [
+          0.10196078431372549,
+          0.10196078431372549,
+          0.10196078431372549,
+          0.050980392156862744,
+          0.050980392156862744,
+          0.050980392156862744,
+          0.2019607843137255,
+          0.2019607843137255,
+          0.2019607843137255
+        ],
+        "metadata": {
+          "description": "更深色文字颜色",
+          "keywords": [
+            "更深色",
+            "文字",
+            "darker"
+          ],
+          "usage": [
+            "主要文字",
+            "标题文字"
+          ]
+        }
+      },
+      {
+        "id": "color-status-success",
+        "token": "color/status/success",
+        "type": "color",
+        "category": "functional",
+        "value": "#34C759",
+        "vector": [
+          0.20392156862745098,
+          0.7803921568627451,
+          0.34901960784313724,
+          0.10196078431372549,
+          0.39019607843137255,
+          0.17450980392156862,
+          0.303921568627451,
+          0.8803921568627451,
+          0.4490196078431372
+        ],
+        "metadata": {
+          "description": "成功状态颜色，用于成功提示",
+          "keywords": [
+            "成功",
+            "success",
+            "绿色",
+            "正确"
+          ],
+          "usage": [
+            "状态提示",
+            "操作反馈"
+          ]
+        }
+      },
+      {
+        "id": "color-status-warning",
+        "token": "color/status/warning",
+        "type": "color",
+        "category": "functional",
+        "value": "#FF9500",
+        "vector": [
+          1,
+          0.5843137254901961,
+          0,
+          0.5,
+          0.29215686274509806,
+          0,
+          1.1,
+          0.6843137254901961,
+          0.1
+        ],
+        "metadata": {
+          "description": "警告状态颜色，用于警告提示",
+          "keywords": [
+            "警告",
+            "warning",
+            "橙色",
+            "注意"
+          ],
+          "usage": [
+            "状态提示",
+            "操作反馈"
+          ]
+        }
+      },
+      {
+        "id": "color-status-error",
+        "token": "color/status/error",
+        "type": "color",
+        "category": "functional",
+        "value": "#FF002F",
+        "vector": [
+          1,
+          0,
+          0.1843137254901961,
+          0.5,
+          0,
+          0.09215686274509804,
+          1.1,
+          0.1,
+          0.28431372549019607
+        ],
+        "metadata": {
+          "description": "错误状态颜色，用于错误提示",
+          "keywords": [
+            "错误",
+            "error",
+            "红色",
+            "失败"
+          ],
+          "usage": [
+            "状态提示",
+            "操作反馈"
+          ]
+        }
+      },
+      {
+        "id": "color-brand-primary",
+        "token": "color/brand/primary",
+        "type": "color",
+        "category": "functional",
+        "value": "#0D53FF",
+        "vector": [
+          0.050980392156862744,
+          0.3254901960784314,
+          1,
+          0.025490196078431372,
+          0.1627450980392157,
+          0.5,
+          0.15098039215686276,
+          0.4254901960784314,
+          1.1
+        ],
+        "metadata": {
+          "description": "信息状态颜色，用于信息提示",
+          "keywords": [
+            "信息",
+            "info",
+            "蓝色",
+            "提示"
+          ],
+          "usage": [
+            "状态提示",
+            "操作反馈"
+          ]
+        }
+      }
+    ],
+    "typography": [
+      {
+        "id": "typography-body-xs",
+        "token": "typography/body-xs",
+        "type": "typography",
+        "category": "fontSize",
+        "value": 10,
+        "vector": [
+          0.3125,
+          0.25,
+          0.375
+        ],
+        "metadata": {
+          "description": "最小字体大小，用于标签文字",
+          "keywords": [
+            "标签",
+            "caption",
+            "10px"
+          ],
+          "usage": [
+            "标签文字",
+            "辅助说明"
+          ]
+        }
+      },
+      {
+        "id": "typography-body-s",
+        "token": "typography/body-s",
+        "type": "typography",
+        "category": "fontSize",
+        "value": 12,
+        "vector": [
+          0.375,
+          0.30000000000000004,
+          0.44999999999999996
+        ],
+        "metadata": {
+          "description": "小字体大小，用于辅助文字",
+          "keywords": [
+            "辅助",
+            "small",
+            "12px"
+          ],
+          "usage": [
+            "辅助文字",
+            "说明文字"
+          ]
+        }
+      },
+      {
+        "id": "typography-body-m",
+        "token": "typography/body-m",
+        "type": "typography",
+        "category": "fontSize",
+        "value": 14,
+        "vector": [
+          0.4375,
+          0.35000000000000003,
+          0.525
+        ],
+        "metadata": {
+          "description": "默认字体大小，用于正文",
+          "keywords": [
+            "正文",
+            "默认",
+            "14px"
+          ],
+          "usage": [
+            "正文内容",
+            "描述文字"
+          ]
+        }
+      },
+      {
+        "id": "typography-body-l",
+        "token": "typography/body-l",
+        "type": "typography",
+        "category": "fontSize",
+        "value": 16,
+        "vector": [
+          0.5,
+          0.4,
+          0.6
+        ],
+        "metadata": {
+          "description": "大字体大小，用于重要正文",
+          "keywords": [
+            "重要正文",
+            "large",
+            "16px"
+          ],
+          "usage": [
+            "重要正文",
+            "强调文字"
+          ]
+        }
+      },
+      {
+        "id": "typography-title-card",
+        "token": "typography/title-card",
+        "type": "typography",
+        "category": "fontSize",
+        "value": 18,
+        "vector": [
+          0.5625,
+          0.45,
+          0.6749999999999999
+        ],
+        "metadata": {
+          "description": "较大字体大小，用于小标题",
+          "keywords": [
+            "小标题",
+            "20px"
+          ],
+          "usage": [
+            "小标题",
+            "区块标题"
+          ]
+        }
+      },
+      {
+        "id": "typography-number-title",
+        "token": "typography/number-title",
+        "type": "typography",
+        "category": "fontSize",
+        "value": 32,
+        "vector": [
+          1,
+          0.8,
+          1.2
+        ],
+        "metadata": {
+          "description": "大标题字体大小",
+          "keywords": [
+            "大标题",
+            "24px"
+          ],
+          "usage": [
+            "大标题",
+            "页面副标题"
+          ]
+        }
+      },
+      {
+        "id": "typography-number-max",
+        "token": "typography/number-max",
+        "type": "typography",
+        "category": "fontSize",
+        "value": 40,
+        "vector": [
+          1.25,
+          1,
+          1.5
+        ],
+        "metadata": {
+          "description": "最大字体大小，用于页面主标题",
+          "keywords": [
+            "页面标题",
+            "32px",
+            "h1"
+          ],
+          "usage": [
+            "页面主标题",
+            "最大标题"
+          ]
+        }
+      },
+      {
+        "id": "typography-weight-regular",
+        "token": "typography/weight-regular",
+        "type": "typography",
+        "category": "fontWeight",
+        "value": 400,
+        "vector": [
+          12.5,
+          10,
+          15
+        ],
+        "metadata": {
+          "description": "常规字重，用于正文",
+          "keywords": [
+            "常规",
+            "regular",
+            "400"
+          ],
+          "usage": [
+            "标题",
+            "正文",
+            "强调"
+          ]
+        }
+      },
+      {
+        "id": "typography-weight-medium",
+        "token": "typography/weight-medium",
+        "type": "typography",
+        "category": "fontWeight",
+        "value": 500,
+        "vector": [
+          15.625,
+          12.5,
+          18.75
+        ],
+        "metadata": {
+          "description": "中等字重，用于强调",
+          "keywords": [
+            "中等",
+            "medium",
+            "500"
+          ],
+          "usage": [
+            "标题",
+            "正文",
+            "强调"
+          ]
+        }
+      },
+      {
+        "id": "typography-weight-semibold",
+        "token": "typography/weight-semibold",
+        "type": "typography",
+        "category": "fontWeight",
+        "value": 600,
+        "vector": [
+          18.75,
+          15,
+          22.5
+        ],
+        "metadata": {
+          "description": "半粗体，用于标题",
+          "keywords": [
+            "半粗",
+            "semibold",
+            "600"
+          ],
+          "usage": [
+            "标题",
+            "正文",
+            "强调"
+          ]
+        }
+      },
+      {
+        "id": "typography-weight-bold",
+        "token": "typography/weight-bold",
+        "type": "typography",
+        "category": "fontWeight",
+        "value": 700,
+        "vector": [
+          21.875,
+          17.5,
+          26.25
+        ],
+        "metadata": {
+          "description": "粗体，用于重要标题",
+          "keywords": [
+            "粗体",
+            "bold",
+            "700"
+          ],
+          "usage": [
+            "标题",
+            "正文",
+            "强调"
+          ]
+        }
+      }
+    ],
+    "spacing": [
+      {
+        "id": "spacing-0",
+        "token": "spacing/0",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 0,
+        "vector": [
+          0,
+          0,
+          0
+        ],
+        "metadata": {
+          "description": "无间距",
+          "keywords": [
+            "无",
+            "none",
+            "0px"
+          ],
+          "usage": [
+            "图标间距",
+            "标签间距"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-s",
+        "token": "spacing/gap-s",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 4,
+        "vector": [
+          0.08333333333333333,
+          0.075,
+          0.09166666666666667
+        ],
+        "metadata": {
+          "description": "紧凑间距",
+          "keywords": [
+            "紧凑",
+            "tight",
+            "4px"
+          ],
+          "usage": [
+            "图标间距",
+            "标签间距"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-m",
+        "token": "spacing/gap-m",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 8,
+        "vector": [
+          0.16666666666666666,
+          0.15,
+          0.18333333333333335
+        ],
+        "metadata": {
+          "description": "小间距",
+          "keywords": [
+            "小",
+            "small",
+            "8px"
+          ],
+          "usage": [
+            "小元素间距",
+            "紧凑排列"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-l",
+        "token": "spacing/gap-l",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 12,
+        "vector": [
+          0.25,
+          0.225,
+          0.275
+        ],
+        "metadata": {
+          "description": "中小间距",
+          "keywords": [
+            "中小",
+            "12px"
+          ],
+          "usage": [
+            "默认间距",
+            "卡片内边距"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-xl-s",
+        "token": "spacing/gap-xl-s",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 16,
+        "vector": [
+          0.3333333333333333,
+          0.3,
+          0.3666666666666667
+        ],
+        "metadata": {
+          "description": "默认间距",
+          "keywords": [
+            "默认",
+            "default",
+            "16px"
+          ],
+          "usage": [
+            "默认间距",
+            "卡片内边距"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-xl",
+        "token": "spacing/gap-xl",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 20,
+        "vector": [
+          0.4166666666666667,
+          0.375,
+          0.45833333333333337
+        ],
+        "metadata": {
+          "description": "中等间距",
+          "keywords": [
+            "中等",
+            "medium",
+            "20px"
+          ],
+          "usage": [
+            "大间距",
+            "区块间距"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-xxl",
+        "token": "spacing/gap-xxl",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 24,
+        "vector": [
+          0.5,
+          0.45,
+          0.55
+        ],
+        "metadata": {
+          "description": "大间距",
+          "keywords": [
+            "大",
+            "large",
+            "24px"
+          ],
+          "usage": [
+            "大间距",
+            "区块间距"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-xxl",
+        "token": "spacing/gap-xxl",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 32,
+        "vector": [
+          0.6666666666666666,
+          0.6,
+          0.7333333333333334
+        ],
+        "metadata": {
+          "description": "较大间距",
+          "keywords": [
+            "较大",
+            "24px"
+          ],
+          "usage": [
+            "特大间距",
+            "页面间距"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-xxl",
+        "token": "spacing/gap-xxl",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 40,
+        "vector": [
+          0.8333333333333334,
+          0.75,
+          0.9166666666666667
+        ],
+        "metadata": {
+          "description": "大间距",
+          "keywords": [
+            "大",
+            "40px"
+          ],
+          "usage": [
+            "特大间距",
+            "页面间距"
+          ]
+        }
+      },
+      {
+        "id": "spacing-gap-xxl",
+        "token": "spacing/gap-xxl",
+        "type": "spacing",
+        "category": "spacing",
+        "value": 48,
+        "vector": [
+          1,
+          0.9,
+          1.1
+        ],
+        "metadata": {
+          "description": "特大间距",
+          "keywords": [
+            "特大",
+            "48px"
+          ],
+          "usage": [
+            "特大间距",
+            "页面间距"
+          ]
+        }
+      }
+    ],
+    "components": [
+      {
+        "id": "component-button-primary",
+        "token": "button/primary",
+        "type": "component",
+        "category": "button",
+        "variant": "primary",
+        "vector": [
+          0.8,
+          0.9
+        ],
+        "metadata": {
+          "description": "quark-button-primary 按钮组件",
+          "keywords": [
+            "主要按钮",
+            "primary button",
+            "确认",
+            "提交"
+          ],
+          "usage": [
+            "表单提交",
+            "确认操作",
+            "主要交互"
+          ],
+          "properties": {
+            "background": "color/brand/primary",
+            "textColor": "color/text/inverse",
+            "borderRadius": "radius/m",
+            "padding": "spacing/gap-l spacing/gap-xl"
+          }
+        }
+      },
+      {
+        "id": "component-button-secondary",
+        "token": "button/secondary",
+        "type": "component",
+        "category": "button",
+        "variant": "secondary",
+        "vector": [
+          0.8,
+          0.7
+        ],
+        "metadata": {
+          "description": "quark-button-secondary 按钮组件",
+          "keywords": [
+            "次要按钮",
+            "secondary button",
+            "取消",
+            "返回"
+          ],
+          "usage": [
+            "取消操作",
+            "返回操作",
+            "次要交互"
+          ],
+          "properties": {
+            "background": "color/bg/secondary",
+            "textColor": "color/text/secondary",
+            "borderRadius": "radius/m",
+            "padding": "spacing/gap-l spacing/gap-xl"
+          }
+        }
+      },
+      {
+        "id": "component-button-outline",
+        "token": "button/outline",
+        "type": "component",
+        "category": "button",
+        "variant": "outline",
+        "vector": [
+          0.8,
+          0.6
+        ],
+        "metadata": {
+          "description": "quark-button-outline 按钮组件",
+          "keywords": [
+            "轮廓按钮",
+            "outline button",
+            "链接式"
+          ],
+          "usage": [
+            "链接式操作",
+            "次要确认"
+          ],
+          "properties": {
+            "background": "transparent",
+            "textColor": "color/brand/primary",
+            "borderColor": "color/brand/primary",
+            "borderWidth": 1,
+            "borderRadius": "radius/m",
+            "padding": "spacing/gap-l spacing/gap-xl"
+          }
+        }
+      },
+      {
+        "id": "component-input-default",
+        "token": "input/default",
+        "type": "component",
+        "category": "input",
+        "state": "default",
+        "vector": [
+          0.6,
+          0.8
+        ],
+        "metadata": {
+          "description": "默认输入框组件",
+          "keywords": [
+            "输入框",
+            "文本框",
+            "input",
+            "表单"
+          ],
+          "usage": [
+            "表单输入",
+            "搜索框",
+            "文本编辑"
+          ],
+          "properties": {
+            "background": "color/bg/tertiary",
+            "borderColor": "color/text/secondary",
+            "borderRadius": "radius/m",
+            "padding": "spacing/gap-l spacing/gap-m",
+            "fontSize": "typography/body-m"
+          }
+        }
+      },
+      {
+        "id": "component-input-focus",
+        "token": "input/focus",
+        "type": "component",
+        "category": "input",
+        "state": "focus",
+        "vector": [
+          0.6,
+          0.85
+        ],
+        "metadata": {
+          "description": "聚焦输入框组件",
+          "keywords": [
+            "聚焦",
+            "focus",
+            "激活"
+          ],
+          "usage": [
+            "输入聚焦状态"
+          ],
+          "properties": {
+            "borderColor": "color/brand/primary",
+            "boxShadow": "0 0 0 2px rgba(13, 83, 255, 0.2)"
+          }
+        }
+      },
+      {
+        "id": "component-input-error",
+        "token": "input/error",
+        "type": "component",
+        "category": "input",
+        "state": "error",
+        "vector": [
+          0.6,
+          0.75
+        ],
+        "metadata": {
+          "description": "错误输入框组件",
+          "keywords": [
+            "错误",
+            "error",
+            "验证失败"
+          ],
+          "usage": [
+            "错误提示",
+            "验证失败"
+          ],
+          "properties": {
+            "borderColor": "color/status/error"
+          }
+        }
+      },
+      {
+        "id": "component-card-default",
+        "token": "card/default",
+        "type": "component",
+        "category": "card",
+        "variant": "default",
+        "vector": [
+          0.4,
+          0.8
+        ],
+        "metadata": {
+          "description": "默认卡片组件",
+          "keywords": [
+            "卡片",
+            "card",
+            "容器",
+            "内容"
+          ],
+          "usage": [
+            "内容展示",
+            "信息卡片",
+            "列表项"
+          ],
+          "properties": {
+            "background": "color/bg/tertiary",
+            "borderRadius": "radius/l",
+            "padding": "spacing/gap-m",
+            "shadow": "shadow/medium"
+          }
+        }
+      }
+    ],
+    "layout": [
+      {
+        "id": "layout-grid",
+        "token": "layout/grid",
+        "type": "layout",
+        "category": "grid",
+        "vector": [
+          0.9
+        ],
+        "metadata": {
+          "description": "quark-mobile 网格系统",
+          "keywords": [
+            "网格",
+            "grid",
+            "列",
+            "间距"
+          ],
+          "usage": [
+            "页面布局",
+            "组件排列"
+          ],
+          "properties": {
+            "columns": 12,
+            "gutter": "spacing/gap-m",
+            "containerMaxWidth": 1200
+          }
+        }
+      },
+      {
+        "id": "layout-horizontal",
+        "token": "layout/pattern/horizontal",
+        "type": "layout",
+        "category": "pattern",
+        "pattern": "horizontal",
+        "vector": [
+          0.7
+        ],
+        "metadata": {
+          "description": "水平布局模式",
+          "keywords": [
+            "水平",
+            "横向",
+            "flex row",
+            "并排"
+          ],
+          "usage": [
+            "导航栏",
+            "工具栏",
+            "按钮组"
+          ],
+          "properties": {
+            "display": "flex",
+            "flexDirection": "row",
+            "alignItems": "center",
+            "gap": "spacing/gap-s"
+          }
+        }
+      },
+      {
+        "id": "layout-vertical",
+        "token": "layout/pattern/vertical",
+        "type": "layout",
+        "category": "pattern",
+        "pattern": "vertical",
+        "vector": [
+          0.7
+        ],
+        "metadata": {
+          "description": "垂直布局模式",
+          "keywords": [
+            "垂直",
+            "纵向",
+            "flex column",
+            "堆叠"
+          ],
+          "usage": [
+            "表单",
+            "列表",
+            "卡片堆叠"
+          ],
+          "properties": {
+            "display": "flex",
+            "flexDirection": "column",
+            "alignItems": "flex-start",
+            "gap": "spacing/gap-l"
+          }
+        }
+      }
+    ]
+  }
+}

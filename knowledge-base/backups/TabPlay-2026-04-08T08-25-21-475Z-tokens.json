@@ -1,0 +1,170 @@
+{
+  "colors": {
+    "primitives": {
+      "darkest": "#0F101E",
+      "darker": "#3E4257",
+      "dark": "#62697A",
+      "dark-light": "#62697A",
+      "dark-lighter": "#62697A",
+      "white": "#FFFFFF",
+      "primary": "#0D53FF",
+      "query-red": "#FF002F",
+      "yellow": "#FB9300",
+      "green": "#00C3AB",
+      "red": "#FF594D",
+      "orange": "#FF6F3D",
+      "gold": "#DCB470",
+      "gold-light": "#DCB470",
+      "gold-text": "#c4823e",
+      "primary-light": "#0D53FF",
+      "line": "#F8F8FA",
+      "line-button": "#F8F8FA",
+      "line-card": "#F3F3F5",
+      "bg": "#FFFFFF",
+      "bg-button": "#F8F8FA"
+    },
+    "semantic": {
+      "color/bg/primary": "primitives/bg",
+      "color/bg/secondary": "primitives/line",
+      "color/bg/tertiary": "primitives/line-card",
+      "color/text/primary": "primitives/darkest",
+      "color/text/secondary": "primitives/dark",
+      "color/text/inverse": "primitives/white",
+      "color/brand/primary": "primitives/primary",
+      "color/brand/primary-hover": "primitives/primary-light",
+      "color/border/default": "primitives/line",
+      "color/status/error": "primitives/red",
+      "color/status/success": "primitives/green",
+      "color/status/warning": "primitives/yellow",
+      "color/bg/gold-weak": "primitives/gold-light",
+      "color/text/gold": "primitives/gold-text"
+    }
+  },
+  "spacing": {
+    "spacing/0": 0,
+    "spacing/gap-xs": 2,
+    "spacing/gap-s": 8,
+    "spacing/gap-m": 8,
+    "spacing/gap-l": 12,
+    "spacing/gap-xl-s": 16,
+    "spacing/gap-xl": 20,
+    "spacing/gap-xxl": 24
+  },
+  "typography": {
+    "typography/title-card": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 18,
+      "lineHeight": 26
+    },
+    "typography/title-list": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 16,
+      "lineHeight": 24
+    },
+    "typography/title-pic": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 14,
+      "lineHeight": 22
+    },
+    "typography/title-source": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 12,
+      "lineHeight": 16
+    },
+    "typography/title-tag": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 10,
+      "lineHeight": 14
+    },
+    "typography/body-l": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 16,
+      "lineHeight": 26
+    },
+    "typography/body-m": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 14,
+      "lineHeight": 22
+    },
+    "typography/body-s": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 12,
+      "lineHeight": 16
+    },
+    "typography/body-xs": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 10,
+      "lineHeight": 14
+    },
+    "typography/number-max": {
+      "fontFamily": "Alibaba Sans",
+      "fontSize": 32,
+      "lineHeight": 40
+    },
+    "typography/number-title": {
+      "fontFamily": "Alibaba Sans",
+      "fontSize": 16,
+      "lineHeight": 24
+    },
+    "typography/number-content": {
+      "fontFamily": "Alibaba Sans",
+      "fontSize": 14,
+      "lineHeight": 22
+    },
+    "typography/number-tag-m": {
+      "fontFamily": "Alibaba Sans",
+      "fontSize": 12,
+      "lineHeight": 16
+    },
+    "typography/number-tag-s": {
+      "fontFamily": "Alibaba Sans",
+      "fontSize": 10,
+      "lineHeight": 14
+    },
+    "typography/sgs-title-1": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 18,
+      "lineHeight": 26
+    },
+    "typography/sgs-title-2": {
+      "fontFamily": "PingFang SC",
+      "fontSize": 16,
+      "lineHeight": 26
+    }
+  },
+  "radius": {
+    "radius/none": 0,
+    "radius/xxs": 4,
+    "radius/xs": 6,
+    "radius/s": 8,
+    "radius/m": 10,
+    "radius/l": 16,
+    "radius/full": 9999
+  },
+  "borders": {
+    "border/width-default": 1,
+    "border/color-default": "primitives/line-card"
+  },
+  "effects": {
+    "shadow/inner-small": {
+      "type": "innerShadow",
+      "color": "#000000",
+      "alpha": 0.1,
+      "offsetX": 0,
+      "offsetY": 1,
+      "blur": 2
+    },
+    "shadow/inner-medium": {
+      "type": "innerShadow",
+      "color": "#000000",
+      "alpha": 0.15,
+      "offsetX": 0,
+      "offsetY": 2,
+      "blur": 4
+    }
+  },
+  "breakpoints": {
+    "breakpoint/small": 400,
+    "breakpoint/large": 400
+  }
+}

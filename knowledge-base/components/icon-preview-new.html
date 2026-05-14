@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Icons Preview</title>
+    <style>
+        :root {
+            --color-text-primary: #0F101E;
+            --color-brand-primary: #0D53FF;
+            --color-text-secondary: #62697A;
+            --color-text-inverse: #FFFFFF;
+            --color-bg-primary: #FFFFFF;
+            --color-bg-secondary: #F8F8FA;
+            --color-success: #10B981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', sans-serif;
+            background-color: var(--color-bg-secondary);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--color-text-primary);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--color-success);
+            font-size: 14px;
+            margin-bottom: 30px;
+            font-weight: 500;
+        }
+
+        .stats {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--color-text-secondary);
+        }
+
+        .stats p {
+            margin: 5px 0;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .icon-item {
+            background: var(--color-bg-primary);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            border: 2px solid var(--color-success);
+            position: relative;
+        }
+
+        .icon-item::before {
+            content: '✨ NEW';
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: var(--color-success);
+            color: white;
+            font-size: 9px;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .icon-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.15);
+        }
+
+        .icon-item svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-text-primary);
+            margin-bottom: 10px;
+        }
+
+        .icon-name {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            text-align: center;
+            word-break: break-all;
+        }
+
+        .back-link {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .back-link a {
+            color: var(--color-brand-primary);
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="back-link">
+            <a href="icon-preview.html">← 返回全部 Icon 列表</a>
+        </div>
+
+        <h1>✨ 新增 Icon 预览</h1>
+        <div class="subtitle">18 个新增图标 (Icon Library Expansion)</div>
+        <div class="stats">
+            <p>新增: 18 icons</p>
+            <p>总计: 90 icons (包括之前的72个)</p>
+            <p>生成时间: 2026/4/22</p>
+        </div>
+
+        <!-- New Icons Grid -->
+        <div class="icon-grid">
+            
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5V17" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M20 12L12 4L4 12" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M5 20.5H19" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconUpload</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.1046 9.08138C4.83675 8.75505 5.06891 8.26416 5.49108 8.26416H18.1506C18.5728 8.26416 18.805 8.75505 18.5371 9.08138L12.2073 16.7933C12.0073 17.037 11.6344 17.037 11.4344 16.7933L5.1046 9.08138Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconFilterArrows</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M13.482 15L10.5 12.018L13.5 9.01797" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconArrowLeft</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M11.018 15L14 12.018L11 9.01797" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconArrowRight</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12H22" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M11 3.5L3 12L11 20.5" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconBack</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 6H15.2352C18.419 6 21 8.91015 21 12.5C21 16.0899 18.419 19 15.2352 19H10.4313" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M2 5H7.96473L8 11L2 5Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconRevoke</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 13L11 13L11 19" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M5 19L10 14" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                    <path d="M19 11H13V5" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M19 5L14 10" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconBaseNarrow</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 5H19V11" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M11 19H5L5 13" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M10 14L6 18" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                    <path d="M18 6L14 10" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconExpend</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" fill="white"/>
+                    <path d="M10.0834 16.2004L14.2004 12.0834L10.0586 7.94155" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleRightFill</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" transform="matrix(0 -1 -1 0 24 24)" fill="white"/>
+                    <path d="M8 13.9752L12.117 9.85815L16.2589 14" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleUpFill</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" transform="matrix(-1 0 0 1 24 0)" fill="white"/>
+                    <path d="M13.9166 16.2004L9.79956 12.0834L13.9414 7.94155" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleLeftFill</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.1177 10.0576L4.00011 10" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M20.0166 11.0576H15.069L15.0398 6.05762L20.0166 11.0576Z" fill="#0F101E"/>
+                    <path d="M7.0166 15.0576L19.1342 15.1152" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M3.11768 14.0576H8.06526L8.09452 19.0576L3.11768 14.0576Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconSwitch</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.56714 7.50708L8.50952 19.6246" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M9.56714 3.60815V8.55574L4.56714 8.585L9.56714 3.60815Z" fill="#0F101E"/>
+                    <path d="M13.5671 16.6082L13.6248 4.49059" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M12.5671 20.5071V15.5595L17.5671 15.5302L12.5671 20.5071Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconSwapVertical</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" transform="rotate(90 12 12)" fill="white"/>
+                    <path d="M8 10.0248L12.117 14.1418L16.2589 10" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleDownFill</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 7H19V20C19 20.5523 18.5523 21 18 21H7C6.44772 21 6 20.5523 6 20V7Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M3 7H21.5" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M9 4H15.5" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconDelete</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 5.5C4 5.22386 4.22386 5 4.5 5H9.5C9.77614 5 10 5.22386 10 5.5V10.5C10 10.7761 9.77614 11 9.5 11H4.5C4.22386 11 4 10.7761 4 10.5V5.5Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M4 14.5C4 14.2239 4.22386 14 4.5 14H9.5C9.77614 14 10 14.2239 10 14.5V19.5C10 19.7761 9.77614 20 9.5 20H4.5C4.22386 20 4 19.7761 4 19.5V14.5Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M13 14.5C13 14.2239 13.2239 14 13.5 14H18.5C18.7761 14 19 14.2239 19 14.5V19.5C19 19.7761 18.7761 20 18.5 20H13.5C13.2239 20 13 19.7761 13 19.5V14.5Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M13 4V12" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M19 4V12" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M16 4V7" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M16 9V12" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconQrcode</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12H20" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M12 20V4" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconPlus</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconSearch</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.67076 13.8172C6.40291 13.4909 6.63507 13 7.05724 13H16.9428C17.3649 13 17.5971 13.4909 17.3292 13.8172L12.3865 19.8392C12.1865 20.083 11.8135 20.083 11.6135 19.8392L6.67076 13.8172Z" fill="#0F101E"/>
+                    <path d="M6.67076 9.49284C6.40291 9.81917 6.63507 10.3101 7.05724 10.3101H16.9428C17.3649 10.3101 17.5971 9.81917 17.3292 9.49284L12.3865 3.47081C12.1865 3.22711 11.8135 3.22711 11.6135 3.47081L6.67076 9.49284Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconArrowSort</div>
+            </div>
+            
+        </div>
+
+        <div style="text-align: center; margin-top: 40px; padding-top: 20px; border-top: 1px solid #e0e0e0;">
+            <p style="color: var(--color-text-secondary); font-size: 12px;">
+                💡 点击任何 Icon 可复制其名称
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Copy icon name on click
+        document.querySelectorAll('.icon-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const iconName = item.querySelector('.icon-name').textContent;
+                navigator.clipboard.writeText(iconName).then(() => {
+                    const originalText = item.querySelector('.icon-name').textContent;
+                    item.querySelector('.icon-name').textContent = 'Copied!';
+                    setTimeout(() => {
+                        item.querySelector('.icon-name').textContent = originalText;
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

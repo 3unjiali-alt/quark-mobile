@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375">
+<title>Quark 组件预览 — Figma Ground Truth</title>
+<style>
+/* ===== Design Tokens ===== */
+:root {
+  --font-darkest: #0F101E;
+  --font-darker: #3E4257;
+  --font-dark: #62697A;
+  --font-dark-light: rgba(98,105,122,0.6);
+  --white: #FFFFFF;
+  --primary: #0D53FF;
+  --primary-light: #1E8DFF;
+  --query-red: #FF002F;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F8FA;
+  --bg-button: #F8F8FA;
+  --bg-play: rgba(15,16,30,0.4);
+  --line: #F8F8FA;
+  --line-card: #F3F3F5;
+  --yellow: #FB9300;
+  --green: #00C3AB;
+  --red: #FF594D;
+  --orange: #FF6F3D;
+  --gold: #DCB470;
+  --gold-text: #c4823e;
+  --font-family: 'PingFang SC', -apple-system, sans-serif;
+  --gap-xs: 2px; --gap-s: 4px; --gap-m: 8px; --gap-l: 12px; --gap-xl-s: 16px; --gap-xl: 20px; --gap-xxl: 24px;
+  --radius-xxs: 4px; --radius-xs: 6px; --radius-s: 8px; --radius-m: 10px; --radius-l: 16px; --radius-full: 9999px;
+  --body-m: 14px/22px; --body-s: 12px/16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #e8e8ed; font-family: var(--font-family); padding: 24px 0; display: flex; justify-content: center; }
+.page { width: 375px; background: var(--bg-primary); padding: 24px 12px; }
+h1 { font-size: 20px; font-weight: 700; color: var(--font-darkest); margin-bottom: 4px; }
+h2 { font-size: 16px; font-weight: 600; color: var(--font-darkest); margin: 32px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line-card); }
+h3 { font-size: 13px; font-weight: 600; color: var(--font-dark); margin: 16px 0 8px; }
+.section { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; }
+.variant { display: flex; flex-direction: column; gap: 4px; align-items: center; }
+.v-label { font-size: 10px; color: var(--font-dark); text-align: center; max-width: 100px; word-break: break-all; }
+
+/* ===== Tag ===== */
+.tag { display: inline-flex; align-items: center; justify-content: center; gap: var(--gap-xs); padding: 0 var(--gap-s); border-radius: var(--radius-xxs); font-family: var(--font-family); font-weight: 600; white-space: nowrap; }
+.tag-strong { background: var(--font-darkest); color: var(--white); height: 16px; font-size: 10px; line-height: 14px; }
+.tag-weak { background: var(--bg-secondary); color: var(--font-dark); height: 16px; font-size: 10px; line-height: 14px; }
+.tag-number { font-family: 'Alibaba Sans', sans-serif; font-weight: 700; justify-content: center; padding: 0; }
+.tag-n1 { background: #f7d39e; color: #aa6319; }
+.tag-n2 { background: #c6d3f4; color: #5d6186; }
+.tag-n3 { background: #eebe95; color: #845831; }
+.tag-n4 { background: #f8f8fa; color: #62697a; }
+.tag-play { display: inline-flex; align-items: center; gap: var(--gap-xs); padding: 1px 4px; border-radius: var(--radius-xxs); background: var(--bg-play); color: var(--white); font-family: 'Alibaba Sans', sans-serif; font-weight: 700; white-space: nowrap; }
+.tag-play-s { height: auto; font-size: 10px; line-height: 14px; }
+.tag-play-m { height: 20px; font-size: 12px; line-height: 16px; }
+.tag-play-icon-s { width: 12px; height: 12px; }
+.tag-play-icon-m { width: 14px; height: 14px; }
+
+/* ===== Search ===== */
+.search { display: flex; align-items: center; gap: var(--gap-l); height: 46px; padding: 0 var(--gap-l); border-radius: var(--radius-s); width: 100%; }
+.search-gray { background: var(--bg-secondary); }
+.search-line { background: var(--bg-primary); border: 1px solid var(--line); }
+.search-placeholder { flex: 1 0 0; min-width: 1px; font-size: 14px; line-height: 22px; color: var(--font-dark-light); }
+.search-text { flex: 1 0 0; min-width: 1px; font-size: 14px; line-height: 22px; font-weight: 600; color: var(--font-darkest); }
+.search-cursor { width: 2px; height: 16px; background: var(--primary); flex-shrink: 0; }
+.search-cancel { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--font-darkest); flex-shrink: 0; }
+.search-icon { flex-shrink: 0; width: 24px; height: 24px; }
+
+/* ===== Filter ===== */
+.filter { display: inline-flex; align-items: center; gap: var(--gap-xs); padding: 0 var(--gap-m); height: 34px; border-radius: var(--radius-xs); font-size: 14px; line-height: 22px; cursor: pointer; flex-shrink: 0; }
+.filter-shadow { background: var(--bg-primary); color: var(--font-darkest); box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+.filter-shadow-sel { background: var(--primary); color: var(--white); box-shadow: 0 2px 8px rgba(13,83,255,0.2); }
+.filter-gray { background: var(--bg-primary); color: var(--font-darkest); border: 1px solid var(--line); }
+.filter-gray-sel { background: var(--bg-secondary); color: var(--font-darkest); border: 1px solid var(--line); }
+.filter-text { background: transparent; color: var(--font-darkest); height: 22px; padding: 0 var(--gap-s); border-radius: var(--radius-xxs); }
+.filter-text-sel { background: transparent; color: var(--primary); font-weight: 600; height: 22px; padding: 0 var(--gap-s); border-radius: var(--radius-xxs); }
+
+/* ===== Input/Select (weak) ===== */
+.input-row { display: flex; align-items: center; gap: var(--gap-l); height: 46px; padding: 0 var(--gap-l); border-radius: var(--radius-s); width: 100%; }
+.input-row-gray { background: var(--bg-secondary); }
+.input-row-line { background: var(--bg-primary); border: 1px solid var(--line); }
+.input-label { flex-shrink: 0; font-size: 14px; line-height: 22px; color: var(--font-darkest); }
+.input-value { flex-shrink: 0; font-size: 14px; line-height: 22px; font-weight: 600; color: var(--font-darkest); }
+.input-hint { flex: 1 0 0; min-width: 1px; font-size: 14px; line-height: 22px; color: var(--font-dark-light); text-align: right; }
+.input-suffix { flex-shrink: 0; font-size: 14px; line-height: 22px; color: var(--font-darkest); }
+
+/* ===== SearchCard ===== */
+.scard { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--line-card); border-radius: var(--radius-m); padding: var(--gap-xl-s) var(--gap-l); width: 100%; }
+.scard-h { display: flex; align-items: center; gap: var(--gap-s); width: 100%; padding: 0 0 var(--gap-m) 0; }
+.scard-title-q { font-size: 17px; line-height: 26px; font-weight: 600; color: var(--query-red); white-space: nowrap; }
+.scard-title-sep { font-size: 17px; line-height: 26px; font-weight: 600; color: var(--font-darkest); }
+.scard-title-s { font-size: 17px; line-height: 26px; font-weight: 600; color: var(--font-darkest); }
+.scard-body { display: flex; gap: 10px; align-items: flex-start; width: 100%; height: 66px; }
+.scard-text { flex: 1 0 0; min-width: 0; font-size: 14px; line-height: 22px; color: var(--font-darkest); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; height: 66px; }
+.scard-img { flex-shrink: 0; width: 105px; height: 66px; border-radius: 6px; background: var(--bg-secondary); overflow: hidden; position: relative; box-shadow: inset 0 0 30px rgba(0,0,0,0.04); }
+.scard-f { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: var(--gap-m) 0 0 0; }
+.scard-src { display: flex; align-items: center; gap: var(--gap-m); width: 95px; }
+.scard-av { width: 20px; height: 20px; border-radius: var(--radius-full); flex-shrink: 0; background: var(--font-darker); }
+.scard-src-t { font-size: 12px; line-height: 16px; color: var(--font-darker); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.scard-more { display: flex; align-items: center; gap: 2px; width: 18px; height: 14px; flex-shrink: 0; }
+.scard-more-d { width: 3px; height: 3px; border-radius: 50%; background: var(--font-darker); }
+
+/* ===== Tabs ===== */
+.tabs-wrap { display: flex; justify-content: space-between; width: 100%; height: 37px; border-bottom: 1px solid var(--line); }
+.tab-item { display: flex; flex-direction: column; align-items: center; height: 36px; font-size: 14px; line-height: 22px; font-weight: 600; color: var(--font-dark); cursor: pointer; }
+.tab-item.active { color: var(--font-darkest); }
+.tab-dot { width: 8px; height: 3px; background: var(--primary); border-radius: 2px; margin-top: 11px; flex-shrink: 0; }
+
+/* ===== GrayButtonGroup ===== */
+.gbtn-group { display: flex; gap: 8px; align-items: center; justify-content: center; width: 327px; }
+.gbtn { display: flex; align-items: center; justify-content: center; gap: 2px; padding: 0 8px; border-radius: var(--radius-xs); font-size: 14px; line-height: 22px; font-weight: 600; width: 59px; cursor: pointer; }
+.gbtn-m { height: 34px; }
+.gbtn-s { height: 28px; }
+.gbtn.active { background: rgba(13,83,255,0.06); color: var(--primary); }
+.gbtn.inactive { background: var(--bg-secondary); color: var(--font-darkest); }
+.gbtn-icon { flex-shrink: 0; width: 20px; height: 20px; }
+.gbtn-chevron { width: 16px; height: 16px; flex-shrink: 0; }
+
+/* ===== Footer ===== */
+.footer-src { display: flex; align-items: center; gap: var(--gap-m); }
+.footer-av { width: 20px; height: 20px; border-radius: var(--radius-full); background: var(--font-darker); flex-shrink: 0; }
+.footer-txt { font-size: 12px; line-height: 16px; color: var(--font-darker); white-space: nowrap; }
+
+/* ===== Video ===== */
+.vid { border-radius: var(--radius-xs); background: var(--font-darker); position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 30px rgba(0,0,0,0.04); }
+.vid-play { position: absolute; display: flex; align-items: center; justify-content: center; }
+.vid-time { position: absolute; bottom: 8px; right: 8px; display: flex; align-items: center; gap: 2px; padding: 1px 4px; border-radius: var(--radius-xxs); background: var(--bg-play); color: var(--white); font-family: 'Alibaba Sans',sans-serif; font-weight: 700; font-size: 10px; line-height: 14px; }
+
+/* ===== ToolBar ===== */
+.status-bar { height: 44px; width: 100%; position: relative; }
+.status-time { position: absolute; left: 22px; top: 12px; font-size: 14px; font-weight: 600; color: var(--font-darkest); }
+
+/* ===== Text ===== */
+.text-comp { display: flex; flex-direction: column; gap: var(--gap-m); align-items: flex-start; width: 327px; }
+.text-title { font-size: 14px; line-height: 22px; font-weight: 600; color: var(--font-darkest); white-space: nowrap; }
+.text-content { font-size: 14px; line-height: 22px; color: var(--font-darkest); width: 100%; white-space: pre-wrap; }
+.text-tag { position: absolute; left: 0; top: 3px; display: flex; align-items: center; padding: 0 2px; height: 16px; border-radius: 4px; background: var(--primary); font-size: 10px; line-height: 14px; font-weight: 600; color: var(--white); }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Quark 组件预览</h1>
+<p style="font-size:12px;color:var(--font-dark);margin-bottom:16px">Figma Ground Truth — 所有组件变体 1:1 像素还原</p>
+
+<!-- ====== Tag ====== -->
+<h2>Tag</h2>
+<div class="section">
+  <div class="variant"><div class="tag tag-strong">标签</div><span class="v-label">strong</span></div>
+  <div class="variant"><div class="tag tag-weak">标签</div><span class="v-label">weak</span></div>
+  <div class="variant"><div class="tag tag-number tag-n1" style="width:20px;height:20px;font-size:12px;line-height:16px">1</div><span class="v-label">number-1 M</span></div>
+  <div class="variant"><div class="tag tag-number tag-n2" style="width:20px;height:20px;font-size:12px;line-height:16px">2</div><span class="v-label">number-2 M</span></div>
+  <div class="variant"><div class="tag tag-number tag-n3" style="width:20px;height:20px;font-size:12px;line-height:16px">3</div><span class="v-label">number-3 M</span></div>
+  <div class="variant"><div class="tag tag-number tag-n4" style="width:20px;height:20px;font-size:12px;line-height:16px">4</div><span class="v-label">number-4 M</span></div>
+  <div class="variant"><div class="tag tag-number tag-n1" style="width:16px;height:16px;font-size:10px;line-height:14px">1</div><span class="v-label">number-1 S</span></div>
+  <div class="variant"><div class="tag tag-number tag-n2" style="width:16px;height:16px;font-size:10px;line-height:14px">2</div><span class="v-label">number-2 S</span></div>
+  <div class="variant"><div class="tag tag-number tag-n3" style="width:16px;height:16px;font-size:10px;line-height:14px">3</div><span class="v-label">number-3 S</span></div>
+  <div class="variant"><div class="tag tag-number tag-n4" style="width:16px;height:16px;font-size:10px;line-height:14px">4</div><span class="v-label">number-4 S</span></div>
+</div>
+<div class="section" style="margin-top:8px">
+  <div class="variant"><div class="tag tag-play tag-play-m"><svg class="tag-play-icon-m" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="white" opacity="0.3"/><path d="M9.5 7.5v9l7-4.5-7-4.5z" fill="white"/></svg>06:32</div><span class="v-label">TabPlay M</span></div>
+  <div class="variant"><div class="tag tag-play tag-play-s"><svg class="tag-play-icon-s" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="white" opacity="0.3"/><path d="M9.5 7.5v9l7-4.5-7-4.5z" fill="white"/></svg>06:32</div><span class="v-label">TabPlay S</span></div>
+  <div class="variant"><div class="tag tag-play tag-play-m">06:32</div><span class="v-label">TabPlay no icon</span></div>
+</div>
+
+<!-- ====== Search ====== -->
+<h2>Search</h2>
+<div class="section" style="flex-direction:column;gap:8px">
+  <div class="variant" style="width:100%"><div class="search search-gray"><span class="search-placeholder">输入提示</span><svg class="search-icon" viewBox="0 0 24 24" fill="none"><path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/><path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/></svg></div><span class="v-label">gray-bg · Default</span></div>
+  <div class="variant" style="width:100%"><div class="search search-gray"><span class="search-text">输入内容输入内容</span><div class="search-cursor"></div><span class="search-cancel">取消</span></div><span class="v-label">gray-bg · search</span></div>
+  <div class="variant" style="width:100%"><div class="search search-gray"><span class="search-text">输入完成</span><svg class="search-icon" viewBox="0 0 24 24" fill="none"><path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/><path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/></svg></div><span class="v-label">gray-bg · down</span></div>
+  <div class="variant" style="width:100%"><div class="search search-line"><span class="search-placeholder">输入提示</span><svg class="search-icon" viewBox="0 0 24 24" fill="none"><path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/><path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/></svg></div><span class="v-label">line · Default</span></div>
+</div>
+
+<!-- ====== Filter ====== -->
+<h2>Filter</h2>
+<div class="section">
+  <div class="variant"><div class="filter filter-shadow">筛选 <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 3l4 5 4-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div><span class="v-label">shadow default</span></div>
+  <div class="variant"><div class="filter filter-shadow-sel">筛选 <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 3l4 5 4-5" stroke="white" stroke-width="1.5" fill="none"/></svg></div><span class="v-label">shadow selected</span></div>
+  <div class="variant"><div class="filter filter-gray">筛选 <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 3l4 5 4-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div><span class="v-label">gray default</span></div>
+  <div class="variant"><div class="filter filter-gray-sel">筛选 <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 3l4 5 4-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div><span class="v-label">gray selected</span></div>
+  <div class="variant"><div class="filter filter-text">筛选 <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 3l4 5 4-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div><span class="v-label">text default</span></div>
+  <div class="variant"><div class="filter filter-text-sel">筛选 <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 3l4 5 4-5" stroke="var(--primary)" stroke-width="1.5" fill="none"/></svg></div><span class="v-label">text selected</span></div>
+</div>
+
+<!-- ====== Input ====== -->
+<h2>Input</h2>
+<h3>Weak</h3>
+<div class="section" style="flex-direction:column;gap:8px">
+  <div class="variant" style="width:100%"><div class="input-row input-row-gray"><span class="input-label">标题标题</span><span style="flex:1;text-align:right;font-size:14px;line-height:22px;color:var(--font-dark-light)">输入要查询的专业</span></div><span class="v-label">gray-bg · Default</span></div>
+  <div class="variant" style="width:100%"><div class="input-row input-row-gray"><span class="input-label">标题标题</span><span class="input-value" style="flex:1;text-align:right">输入要查询的专业</span></div><span class="v-label">gray-bg · input</span></div>
+  <div class="variant" style="width:100%"><div class="input-row input-row-gray"><span class="input-label">标题标题</span><span style="flex:1;text-align:right;font-size:14px;line-height:22px;font-weight:600;color:var(--font-darkest)">输入要查询的专业</span><span class="input-suffix">后缀</span></div><span class="v-label">gray-bg · down</span></div>
+  <div class="variant" style="width:100%"><div class="input-row input-row-line"><span class="input-label">标题标题</span><span style="flex:1;text-align:right;font-size:14px;line-height:22px;color:var(--font-dark-light)">输入要查询的专业</span></div><span class="v-label">line · Default</span></div>
+</div>
+
+<h3>Strong</h3>
+<div class="section" style="flex-direction:column;gap:8px">
+  <div class="variant" style="width:100%"><div style="display:flex;align-items:center;gap:12px;width:100%"><span class="input-label">标题标题</span><div class="input-row input-row-gray" style="flex:1"><span style="font-size:14px;line-height:22px;color:var(--font-dark-light)">输入要查询的专业</span><span class="input-suffix" style="margin-left:auto">后缀</span></div></div><span class="v-label">gray-bg · Default</span></div>
+  <div class="variant" style="width:100%"><div style="display:flex;align-items:center;gap:12px;width:100%"><span class="input-label">标题标题</span><div class="input-row input-row-gray" style="flex:1"><span class="input-value">输入要查询的专业</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13.6215 12.2056L16.4138 14.9966L15 16.4112L12.2069 13.6195L9.41382 16.4112L8 14.9966L10.7924 12.2056L8 9.41461L9.41382 8L12.2069 10.7917L15 8L16.4138 9.41461L13.6215 12.2056Z" fill="#0F101E"/></svg></div></div><span class="v-label">gray-bg · input</span></div>
+  <div class="variant" style="width:100%"><div style="display:flex;align-items:center;gap:12px;width:100%"><span class="input-label">标题标题</span><div class="input-row input-row-gray" style="flex:1"><span class="input-value">输入要查询的专业</span><span class="input-suffix" style="margin-left:auto">后缀</span></div></div><span class="v-label">gray-bg · down</span></div>
+</div>
+
+<!-- ====== Select ====== -->
+<h2>Select</h2>
+<h3>Weak</h3>
+<div class="section" style="flex-direction:column;gap:8px">
+  <div class="variant" style="width:100%"><div class="input-row input-row-gray"><span class="input-label">标题标题</span><span class="input-value">筛选项</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><path d="M5.1046 9.08138C4.83675 8.75505 5.06891 8.26416 5.49108 8.26416H18.1506C18.5728 8.26416 18.805 8.75505 18.5371 9.08138L12.2073 16.7933C12.0073 17.037 11.6344 17.037 11.4344 16.7933L5.1046 9.08138Z" fill="#0F101E"/></svg></div><span class="v-label">gray-bg</span></div>
+  <div class="variant" style="width:100%"><div class="input-row input-row-line"><span class="input-label">标题标题</span><span class="input-value">筛选项</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="flex-shrink:0"><path d="M5.1046 9.08138C4.83675 8.75505 5.06891 8.26416 5.49108 8.26416H18.1506C18.5728 8.26416 18.805 8.75505 18.5371 9.08138L12.2073 16.7933C12.0073 17.037 11.6344 17.037 11.4344 16.7933L5.1046 9.08138Z" fill="#0F101E"/></svg></div><span class="v-label">line</span></div>
+</div>
+<h3>Strong</h3>
+<div class="section" style="flex-direction:column;gap:8px">
+  <div class="variant" style="width:100%"><div style="display:flex;align-items:center;gap:12px;width:100%"><span class="input-label">标题标题</span><div class="input-row input-row-gray" style="flex:1"><span class="input-value" style="flex:1">筛选项</span><svg width="12" height="12" viewBox="0 0 12 12" style="flex-shrink:0"><path d="M2 3l4 5 4-5" stroke="currentColor" stroke-width="1.5" fill="none"/></svg></div></div><span class="v-label">gray-bg</span></div>
+</div>
+
+<!-- ====== SearchCard ====== -->
+<h2>SearchCard</h2>
+<div class="section" style="flex-direction:column;gap:8px;">
+  <div class="variant" style="width:100%">
+    <div class="scard">
+      <div class="scard-h"><div style="display:flex;align-items:center;gap:0;flex:1"><span class="scard-title-q">搜索词</span><span class="scard-title-sep">-</span><span class="scard-title-s">行业名称</span></div></div>
+      <div class="scard-body"><p class="scard-text">正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要</p><div class="scard-img"></div></div>
+      <div class="scard-f"><div class="scard-src"><div class="scard-av"></div><span class="scard-src-t">夸克 · 1小时</span></div><div class="scard-more"><div class="scard-more-d"></div><div class="scard-more-d"></div><div class="scard-more-d"></div></div></div>
+    </div>
+    <span class="v-label">text+3:2 · screen=375 (351×160)</span>
+  </div>
+</div>
+
+<!-- ====== Tabs ====== -->
+<h2>Tabs</h2>
+<div class="section" style="flex-direction:column;gap:8px">
+  <div class="variant" style="width:100%"><div class="tabs-wrap"><div class="tab-item active" style="flex:0 0 20%;max-width:20%">标签一<div class="tab-dot"></div></div><div class="tab-item" style="flex:0 0 20%;max-width:20%">标签二</div><div class="tab-item" style="flex:0 0 20%;max-width:20%">标签三</div><div class="tab-item" style="flex:0 0 20%;max-width:20%">标签四</div><div class="tab-item" style="flex:0 0 20%;max-width:20%">标签五</div></div><span class="v-label">5 tabs · welling</span></div>
+  <div class="variant" style="width:100%"><div class="tabs-wrap"><div class="tab-item active" style="flex:0 0 25%;max-width:25%">标签一<div class="tab-dot"></div></div><div class="tab-item" style="flex:0 0 25%;max-width:25%">标签二</div><div class="tab-item" style="flex:0 0 25%;max-width:25%">标签三</div><div class="tab-item" style="flex:0 0 25%;max-width:25%">标签四</div></div><span class="v-label">4 tabs · welling</span></div>
+  <div class="variant" style="width:100%"><div class="tabs-wrap"><div class="tab-item active" style="flex:0 0 33.33%;max-width:33.33%">标签一<div class="tab-dot"></div></div><div class="tab-item" style="flex:0 0 33.33%;max-width:33.33%">标签二</div><div class="tab-item" style="flex:0 0 33.33%;max-width:33.33%">标签三</div></div><span class="v-label">3 tabs · welling</span></div>
+  <div class="variant" style="width:100%"><div class="tabs-wrap"><div class="tab-item active" style="flex:0 0 50%;max-width:50%">标签一<div class="tab-dot"></div></div><div class="tab-item" style="flex:0 0 50%;max-width:50%">标签二</div></div><span class="v-label">2 tabs · welling</span></div>
+  <div class="variant" style="width:100%"><div class="tabs-wrap"><div class="tab-item active" style="flex:0 0 20%;max-width:20%">标签一</div><div class="tab-item" style="flex:0 0 20%;max-width:20%">标签二</div><div class="tab-item" style="flex:0 0 20%;max-width:20%">标签三</div><div class="tab-item" style="flex:0 0 20%;max-width:20%">标签四</div><div class="tab-item" style="flex:0 0 20%;max-width:20%">标签五</div></div><span class="v-label">5 tabs · no welling</span></div>
+</div>
+
+<!-- ====== GrayButtonGroup ====== -->
+<h2>GrayButtonGroup</h2>
+<div class="section" style="flex-direction:column;gap:8px">
+  <div class="variant" style="width:100%">
+    <div class="gbtn-group">
+      <div class="gbtn gbtn-m active"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0D53FF" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0D53FF" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0D53FF" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+      <div class="gbtn gbtn-m inactive"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+      <div class="gbtn gbtn-m inactive"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+      <div class="gbtn gbtn-m inactive"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+      <div class="gbtn gbtn-m inactive"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+    </div>
+    <span class="v-label">M · 34px · btn 0=active, btn 1-4=inactive</span>
+  </div>
+  <div class="variant" style="width:100%">
+    <div class="gbtn-group">
+      <div class="gbtn gbtn-s active"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0D53FF" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0D53FF" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0D53FF" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+      <div class="gbtn gbtn-s inactive"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+      <div class="gbtn gbtn-s inactive"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+      <div class="gbtn gbtn-s inactive"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+      <div class="gbtn gbtn-s inactive"><svg class="gbtn-icon" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/><path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/></svg>按钮<svg class="gbtn-chevron" viewBox="0 0 24 24" fill="none"><path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/></svg></div>
+    </div>
+    <span class="v-label">S · 28px · btn 0=active, btn 1-4=inactive</span>
+  </div>
+</div>
+
+<!-- ====== Footer ====== -->
+<h2>Footer</h2>
+<div class="section">
+  <div class="variant"><div class="footer-src"><div class="footer-av"></div><span class="footer-txt">夸克 · 1小时</span></div><span class="v-label">Source+Avatar</span></div>
+</div>
+
+<!-- ====== Video ====== -->
+<h2>Video</h2>
+<h3>3:2</h3>
+<div class="section">
+  <div class="variant"><div class="vid" style="width:105px;height:66px"><svg width="20" height="20" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="white" opacity="0.3"/><path d="M9.5 7.5v9l7-4.5-7-4.5z" fill="white"/></svg><div class="vid-time">06:32</div></div><span class="v-label">3:2 m 105×66</span></div>
+  <div class="variant"><div class="vid" style="width:134px;height:89px"><svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="white" opacity="0.3"/><path d="M9.5 7.5v9l7-4.5-7-4.5z" fill="white"/></svg><div class="vid-time">06:32</div></div><span class="v-label">3:2 l 134×89</span></div>
+  <div class="variant"><div class="vid" style="width:163px;height:109px"><svg width="28" height="28" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="white" opacity="0.3"/><path d="M9.5 7.5v9l7-4.5-7-4.5z" fill="white"/></svg><div class="vid-time">06:32</div></div><span class="v-label">3:2 xl 163×109</span></div>
+</div>
+<h3>16:9</h3>
+<div class="section">
+  <div class="variant"><div class="vid" style="width:110px;height:62px;background:var(--bg-button)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.3)"/><path d="M9.5 7.5v9l7-4.5-7-4.5z" fill="white"/></svg><div class="vid-time">06:32</div></div><span class="v-label">16:9 m 110×62</span></div>
+  <div class="variant"><div class="vid" style="width:163px;height:92px"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.3)"/><path d="M9.5 7.5v9l7-4.5-7-4.5z" fill="white"/></svg><div class="vid-time">06:32</div></div><span class="v-label">16:9 l 163×92</span></div>
+  <div class="variant"><div class="vid" style="width:216px;height:122px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.3)"/><path d="M9.5 7.5v9l7-4.5-7-4.5z" fill="white"/></svg><div class="vid-time">06:32</div></div><span class="v-label">16:9 xl 216×122</span></div>
+</div>
+
+<!-- ====== ToolBar ====== -->
+<h2>ToolBar</h2>
+<div class="section">
+  <div class="variant"><div class="status-bar" style="width:375px"><span class="status-time">15:06</span></div><span class="v-label">Status Bars 375×44</span></div>
+</div>
+
+<!-- ====== Text ====== -->
+<h2>Text</h2>
+<div class="section" style="flex-direction:column;gap:12px">
+  <div class="variant" style="width:100%">
+    <div class="text-comp">
+      <div><span class="text-title">标题</span></div>
+      <p class="text-content">正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容</p>
+    </div>
+    <span class="v-label">darkest · m · showTag=false</span>
+  </div>
+  <div class="variant" style="width:100%">
+    <div class="text-comp">
+      <div><span class="text-title" style="color:var(--primary)">标题</span></div>
+      <p class="text-content" style="color:var(--primary)">正文内容正文内容正文内容正文内容正文内容正文内容正文内容正文内容</p>
+    </div>
+    <span class="v-label">primary · m</span>
+  </div>
+</div>
+
+</div><!-- end page -->
+</body>
+</html>

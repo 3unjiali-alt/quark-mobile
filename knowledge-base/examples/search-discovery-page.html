@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=375, initial-scale=1.0">
+<title>搜索发现页 — Figma设计还原</title>
+<style>
+/* ===== Design Tokens (from Figma Variables) ===== */
+:root {
+  /* Colors */
+  --qk-color-dark-light: rgba(98, 105, 122, 0.6);
+  --font-darkest: #0F101E;
+  --font-darker: #3E4257;
+  --bg-gray: #F8F8FA;
+  --grays-line-card: #F3F3F5;
+  --color-bg-primary: #FFFFFF;
+  --query-red: #FF002F;
+
+  /* Spacing */
+  --gap-s: 4px;
+  --gap-m: 8px;
+  --gap-l-2: 12px;
+  --gap-xl-s-px: 16px;
+  --gap-xl-px: 20px;
+
+  /* Radius */
+  --radius-s: 8px;
+  --radius-m: 10px;
+
+  /* Typography */
+  --font-family: 'PingFang SC', -apple-system, sans-serif;
+  --body-m-size: 14px;
+  --body-m-line: 22px;
+  --body-s-size: 12px;
+  --body-s-line: 16px;
+  --title-p-size: 17px;
+  --title-p-line: 26px;
+  --title-tag-size: 10px;
+  --title-tag-line: 14px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  background: #e8e8ed;
+  padding: 24px;
+}
+
+/* ===== Page Container ===== */
+.page {
+  width: 375px;
+  background: var(--color-bg-primary);
+  font-family: var(--font-family);
+}
+
+.page-inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-xl-s-px);
+  padding: var(--gap-xl-px) 12px;
+  width: 100%;
+}
+
+/* ===== Search Bar ===== */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-l-2);
+  height: 46px;
+  padding: 0 var(--gap-l-2);
+  background: var(--bg-gray);
+  border-radius: var(--radius-s);
+  width: 100%;
+}
+
+.search-placeholder {
+  flex: 1 0 0;
+  min-width: 1px;
+  font-family: var(--font-family);
+  font-size: var(--body-m-size);
+  font-weight: 400;
+  line-height: var(--body-m-line);
+  color: var(--qk-color-dark-light);
+}
+
+.search-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  opacity: 0.4;
+}
+
+/* ===== Card List ===== */
+.card-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-m);
+  width: 100%;
+}
+
+/* ===== Card ===== */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--grays-line-card);
+  border-radius: var(--radius-m);
+  padding: var(--gap-xl-s-px) var(--gap-l-2);
+  width: 100%;
+}
+
+/* Card Header — padding-bottom creates 8px gap to body */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-s);
+  width: 100%;
+  padding: 0 0 var(--gap-m) 0;
+}
+
+.card-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex: 1 0 0;
+  min-width: 0;
+}
+
+.card-title-query {
+  font-family: var(--font-family);
+  font-size: var(--title-p-size);
+  font-weight: 600;
+  line-height: var(--title-p-line);
+  color: var(--query-red);
+  white-space: nowrap;
+}
+
+.card-title-sep {
+  font-family: var(--font-family);
+  font-size: var(--title-p-size);
+  font-weight: 600;
+  line-height: var(--title-p-line);
+  color: var(--font-darkest);
+}
+
+.card-title-suffix {
+  font-family: var(--font-family);
+  font-size: var(--title-p-size);
+  font-weight: 600;
+  line-height: var(--title-p-line);
+  color: var(--font-darkest);
+}
+
+/* Tag — hidden in text+3:2 variant, uncomment if needed */
+.card-header-tag {
+  flex-shrink: 0;
+  display: none;
+  align-items: center;
+  padding: 0 var(--gap-s);
+  height: 16px;
+  border-radius: 4px;
+  background: var(--font-darkest);
+  font-family: var(--font-family);
+  font-size: var(--title-tag-size);
+  font-weight: 600;
+  line-height: var(--title-tag-line);
+  color: #FFFFFF;
+}
+
+/* Card Body — 66px height, gap 10px between paragraph and picture */
+.card-body {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  height: 66px;
+}
+
+.card-body-text {
+  flex: 1 0 0;
+  min-width: 0;
+  font-family: var(--font-family);
+  font-size: var(--body-m-size);
+  font-weight: 400;
+  line-height: var(--body-m-line);
+  color: var(--font-darkest);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  height: 66px;
+}
+
+.card-body-image {
+  flex-shrink: 0;
+  width: 105px;
+  height: 66px;
+  border-radius: 6px;
+  background: var(--bg-gray);
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px 0 rgba(0, 0, 0, 0.04);
+}
+
+.card-body-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Card Footer — padding-top creates 8px gap from body, space-between layout */
+.card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--gap-m) 0 0 0;
+}
+
+.card-source {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-m);
+  width: 95px;
+}
+
+.card-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 32px;
+  flex-shrink: 0;
+  background: var(--font-darker);
+}
+
+.card-source-text {
+  font-family: var(--font-family);
+  font-size: var(--body-s-size);
+  font-weight: 400;
+  line-height: var(--body-s-line);
+  color: var(--font-darker);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* More button — three dots 18×14 */
+.card-more {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 18px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.card-more-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--font-darker);
+}
+
+/* Bottom Spacer */
+.bottom-spacer {
+  width: 375px;
+  height: 20px;
+}
+</style>
+</head>
+<body>
+
+<div class="page" data-node-id="329:611">
+  <div class="page-inner" data-node-id="332:1207">
+
+    <!-- Search Bar -->
+    <div class="search-bar" data-node-id="329:612">
+      <span class="search-placeholder">输入提示</span>
+      <svg class="search-icon" viewBox="0 0 16 16" fill="none">
+        <circle cx="7.25" cy="7.25" r="4.5" stroke="#62697A" stroke-width="1.5"/>
+        <path d="M10.75 10.75L14 14" stroke="#62697A" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Card List -->
+    <div class="card-list" data-node-id="331:1206">
+
+      <!-- Card 1 -->
+      <div class="card" data-node-id="329:618">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title-query">搜索词</span>
+            <span class="card-title-sep">-</span>
+            <span class="card-title-suffix">行业名称</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-body-text">正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要</p>
+          <div class="card-body-image"></div>
+        </div>
+        <div class="card-footer">
+          <div class="card-source">
+            <div class="card-avatar"></div>
+            <span class="card-source-text">夸克 · 1小时</span>
+          </div>
+          <div class="card-more">
+            <div class="card-more-dot"></div>
+            <div class="card-more-dot"></div>
+            <div class="card-more-dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card" data-node-id="329:619">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title-query">搜索词</span>
+            <span class="card-title-sep">-</span>
+            <span class="card-title-suffix">行业名称</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-body-text">正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要</p>
+          <div class="card-body-image"></div>
+        </div>
+        <div class="card-footer">
+          <div class="card-source">
+            <div class="card-avatar"></div>
+            <span class="card-source-text">夸克 · 1小时</span>
+          </div>
+          <div class="card-more">
+            <div class="card-more-dot"></div>
+            <div class="card-more-dot"></div>
+            <div class="card-more-dot"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card" data-node-id="329:620">
+        <div class="card-header">
+          <div class="card-title-group">
+            <span class="card-title-query">搜索词</span>
+            <span class="card-title-sep">-</span>
+            <span class="card-title-suffix">行业名称</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="card-body-text">正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要正文摘要正文摘要正正文摘要</p>
+          <div class="card-body-image"></div>
+        </div>
+        <div class="card-footer">
+          <div class="card-source">
+            <div class="card-avatar"></div>
+            <span class="card-source-text">夸克 · 1小时</span>
+          </div>
+          <div class="card-more">
+            <div class="card-more-dot"></div>
+            <div class="card-more-dot"></div>
+            <div class="card-more-dot"></div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end card-list -->
+  </div><!-- end page-inner -->
+
+  <div class="bottom-spacer" data-node-id="329:621"></div>
+</div>
+
+</body>
+</html>

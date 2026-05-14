@@ -1,0 +1,92 @@
+{
+  "color": {
+    "allowedPatterns": [
+      "^color/",
+      "^#([A-Fa-f0-9]{6}|[A-Fa-f0-9]{3})$",
+      "^rgb\\(",
+      "^rgba\\("
+    ],
+    "forbiddenValues": [],
+    "semanticColors": [
+      "color/bg/primary",
+      "color/bg/secondary",
+      "color/text/primary",
+      "color/text/secondary",
+      "color/brand/primary",
+      "color/border/default"
+    ]
+  },
+  "spacing": {
+    "allowedPatterns": [
+      "^spacing/",
+      "^[0-9]+px$",
+      "^[0-9]+rem$",
+      "^[0-9]+em$"
+    ],
+    "forbiddenValues": [],
+    "systemValues": [
+      "spacing/0",
+      "spacing/1",
+      "spacing/2",
+      "spacing/3",
+      "spacing/4",
+      "spacing/5",
+      "spacing/6",
+      "spacing/8",
+      "spacing/10",
+      "spacing/12"
+    ]
+  },
+  "typography": {
+    "allowedPatterns": [
+      "^typography/",
+      "^[0-9]+px$"
+    ],
+    "forbiddenValues": [],
+    "systemStyles": [
+      "typography/heading-1",
+      "typography/heading-2",
+      "typography/body-large",
+      "typography/body-medium",
+      "typography/button"
+    ]
+  },
+  "component": {
+    "requiredVariants": true,
+    "allowedStates": [
+      "default",
+      "hover",
+      "disabled",
+      "active",
+      "focus",
+      "loading",
+      "error"
+    ],
+    "requiredProperties": [
+      "autoLayout"
+    ]
+  },
+  "layout": {
+    "allowedDirections": [
+      "HORIZONTAL",
+      "VERTICAL"
+    ],
+    "allowedAlignments": [
+      "start",
+      "center",
+      "end",
+      "stretch"
+    ],
+    "requiredAutoLayoutProps": [
+      "direction",
+      "padding",
+      "gap"
+    ]
+  },
+  "validation": {
+    "strictMode": true,
+    "warnOnMissingTokens": true,
+    "suggestAlternatives": true,
+    "maxErrorsPerFile": 50
+  }
+}

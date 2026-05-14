@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Icon Library Preview</title>
+    <style>
+        :root {
+            --color-text-primary: #0F101E;
+            --color-brand-primary: #0D53FF;
+            --color-text-secondary: #62697A;
+            --color-text-inverse: #FFFFFF;
+            --color-bg-primary: #FFFFFF;
+            --color-bg-secondary: #F8F8FA;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'PingFang SC', sans-serif;
+            background-color: var(--color-bg-secondary);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--color-text-primary);
+        }
+
+        .stats {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--color-text-secondary);
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 15px;
+        }
+
+        .icon-item {
+            background: var(--color-bg-primary);
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .icon-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .icon-item svg {
+            width: 24px;
+            height: 24px;
+            color: var(--color-text-primary);
+            margin-bottom: 10px;
+        }
+
+        .icon-name {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            text-align: center;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Icon Library Preview</h1>
+        <div class="back-link" style="text-align: center; margin-bottom: 15px;">
+            <a href="icon-preview-new.html" style="color: #10B981; text-decoration: none; font-size: 14px; font-weight: 500;">✨ 查看 18 个新增 Icon →</a>
+        </div>
+        <div class="stats">
+            <p>总计: 91 icons (原有 72 + 新增 19)</p>
+            <p>Generated: 4/22/2026, 1:59:18 PM</p>
+        </div>
+
+        <!-- All Icons -->
+        <div class="icon-grid">
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5V17" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M20 12L12 4L4 12" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M5 20.5H19" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconUpload</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.1046 9.08138C4.83675 8.75505 5.06891 8.26416 5.49108 8.26416H18.1506C18.5728 8.26416 18.805 8.75505 18.5371 9.08138L12.2073 16.7933C12.0073 17.037 11.6344 17.037 11.4344 16.7933L5.1046 9.08138Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconFilterArrows</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M13.482 15L10.5 12.018L13.5 9.01797" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconArrowLeft</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M11.018 15L14 12.018L11 9.01797" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconArrowRight</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12H22" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M11 3.5L3 12L11 20.5" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconBack</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 6H15.2352C18.419 6 21 8.91015 21 12.5C21 16.0899 18.419 19 15.2352 19H10.4313" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M2 5H7.96473L8 11L2 5Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconRevoke</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 13L11 13L11 19" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M5 19L10 14" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                    <path d="M19 11H13V5" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M19 5L14 10" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconBaseNarrow</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M13 5H19V11" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M11 19H5L5 13" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                    <path d="M10 14L6 18" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                    <path d="M18 6L14 10" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconExpend</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" fill="#F8F8FA"/>
+                    <path d="M10.0834 16.2004L14.2004 12.0834L10.0586 7.94155" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleRightFill</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" transform="matrix(0 -1 -1 0 24 24)" fill="#F8F8FA"/>
+                    <path d="M8 13.9752L12.117 9.85815L16.2589 14" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleUpFill</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" transform="matrix(-1 0 0 1 24 0)" fill="#F8F8FA"/>
+                    <path d="M13.9166 16.2004L9.79956 12.0834L13.9414 7.94155" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleLeftFill</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.1177 10.0576L4.00011 10" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M20.0166 11.0576H15.069L15.0398 6.05762L20.0166 11.0576Z" fill="#0F101E"/>
+                    <path d="M7.0166 15.0576L19.1342 15.1152" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M3.11768 14.0576H8.06526L8.09452 19.0576L3.11768 14.0576Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconSwitch</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.56714 7.50708L8.50952 19.6246" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M9.56714 3.60815V8.55574L4.56714 8.585L9.56714 3.60815Z" fill="#0F101E"/>
+                    <path d="M13.5671 16.6082L13.6248 4.49059" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M12.5671 20.5071V15.5595L17.5671 15.5302L12.5671 20.5071Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconSwapVertical</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="12" transform="rotate(90 12 12)" fill="#F8F8FA"/>
+                    <path d="M8 10.0248L12.117 14.1418L16.2589 10" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleDownFill</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6 7H19V20C19 20.5523 18.5523 21 18 21H7C6.44772 21 6 20.5523 6 20V7Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M3 7H21.5" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M9 4H15.5" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconDelete</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 5.5C4 5.22386 4.22386 5 4.5 5H9.5C9.77614 5 10 5.22386 10 5.5V10.5C10 10.7761 9.77614 11 9.5 11H4.5C4.22386 11 4 10.7761 4 10.5V5.5Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M4 14.5C4 14.2239 4.22386 14 4.5 14H9.5C9.77614 14 10 14.2239 10 14.5V19.5C10 19.7761 9.77614 20 9.5 20H4.5C4.22386 20 4 19.7761 4 19.5V14.5Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M13 14.5C13 14.2239 13.2239 14 13.5 14H18.5C18.7761 14 19 14.2239 19 14.5V19.5C19 19.7761 18.7761 20 18.5 20H13.5C13.2239 20 13 19.7761 13 19.5V14.5Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M13 4V12" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M19 4V12" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M16 4V7" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M16 9V12" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconQrcode</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 12H20" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M12 20V4" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconPlus</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.866 19 19 15.866 19 12C19 8.13401 15.866 5 12 5Z" stroke="#0F101E" stroke-width="2"/>
+                    <path d="M17.0442 17.1077L20.2883 20.3665" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconSearch</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.67076 13.8172C6.40291 13.4909 6.63507 13 7.05724 13H16.9428C17.3649 13 17.5971 13.4909 17.3292 13.8172L12.3865 19.8392C12.1865 20.083 11.8135 20.083 11.6135 19.8392L6.67076 13.8172Z" fill="#0F101E"/>
+                    <path d="M6.67076 9.49284C6.40291 9.81917 6.63507 10.3101 7.05724 10.3101H16.9428C17.3649 10.3101 17.5971 9.81917 17.3292 9.49284L12.3865 3.47081C12.1865 3.22711 11.8135 3.22711 11.6135 3.47081L6.67076 9.49284Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconArrowSort</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="21" height="24" viewBox="0 0 21 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10.5 0C15.1944 0 19 3.80558 19 8.5V10.5H19.5C20.3284 10.5 21 11.1716 21 12V16.5C21 17.3284 20.3284 18 19.5 18H18.9756C18.7247 20.5267 16.5927 22.5 14 22.5H13.5C13.5 23.0523 13.0523 23.5 12.5 23.5H8.5C7.94772 23.5 7.5 23.0523 7.5 22.5V20.5C7.5 19.9477 7.94772 19.5 8.5 19.5H12.5C13.0523 19.5 13.5 19.9477 13.5 20.5H14C15.4865 20.5 16.7199 19.4188 16.958 18H16.5C15.6716 18 15 17.3284 15 16.5V12C15 11.1716 15.6716 10.5 16.5 10.5H17V8.5C17 4.91015 14.0899 2 10.5 2C6.91015 2 4 4.91015 4 8.5V10.5H4.5C5.32843 10.5 6 11.1716 6 12V16.5C6 17.3284 5.32843 18 4.5 18H1.5C0.671573 18 0 17.3284 0 16.5V12C0 11.1716 0.671573 10.5 1.5 10.5H2V8.5C2 3.80558 5.80558 0 10.5 0ZM2 16H4V12.5H2V16ZM17 16H19V12.5H17V16Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconUnion</div>
+            </div>
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M17.2485 7.94895C20.5827 10.8512 20.9363 15.9087 18.0376 19.2463C15.1389 22.584 10.0864 22.9363 6.75129 20.0362C3.41613 17.1361 3.06444 12.0774 5.96312 8.73974C8.86179 5.40205 11.8513 2.94744 11.8116 1C12.9787 2.7358 16.5022 6.48031 14.8484 11.0713C16.5428 10.6023 16.895 8.98721 17.2485 7.94897V7.94895Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconCircleFillFireS</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <path d="M19.2385 12.3724C19.6852 12.0534 19.6852 11.3895 19.2385 11.0704L8.11489 3.125C7.5854 2.74679 6.8499 3.12529 6.8499 3.77599L6.8499 19.6669C6.8499 20.3176 7.5854 20.6961 8.11489 20.3179L19.2385 12.3724Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconCircleFillPlaySOne</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM16.966 10.7071L15.5518 9.29289L12.116 12.727L8.70711 9.3177L7.29289 10.7319L11.4099 14.849C11.8005 15.2395 12.4336 15.2395 12.8241 14.849L16.966 10.7071Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconAngleDownFillS</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M6.65052 2.69016C9.2796 0.893278 12.6289 0.51849 15.59 1.69016C18.011 2.62599 19.9102 4.56135 20.7999 6.99973C22.0381 10.2421 21.4135 13.9014 19.1701 16.5495C17.7402 18.2294 12.2995 22.9964 12.0001 22.9997C11.7021 22.9912 6.26033 18.2101 4.83021 16.53C3.10981 14.5028 2.32635 11.8429 2.67298 9.20676C3.01965 6.57058 4.46447 4.20371 6.65052 2.69016ZM12.0138 6.95969C9.95509 6.95786 8.28408 8.62461 8.2804 10.6833C8.27673 12.742 9.94142 14.4141 12.0001 14.4197C12.9911 14.4223 13.942 14.0305 14.6437 13.3308C15.3453 12.631 15.7403 11.6811 15.7404 10.6902C15.7404 8.63159 14.0723 6.96176 12.0138 6.95969Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconCircleFillLocationS</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.9829 4.31104C17.5058 4.31104 22.8804 8.62756 22.8804 12.0005C22.8799 15.3733 17.5055 19.5649 11.9829 19.5649C6.46033 19.5649 1.08588 15.3733 1.08545 12.0005C1.08545 8.62759 6.46011 4.3111 11.9829 4.31104ZM12.0005 8.00049C9.79135 8.00049 8.00049 9.79135 8.00049 12.0005C8.00075 14.2094 9.79151 16.0005 12.0005 16.0005C14.2092 16.0002 16.0002 14.2092 16.0005 12.0005C16.0005 9.79151 14.2094 8.00075 12.0005 8.00049Z" fill="#192338"/>
+        <circle cx="12" cy="12" r="2" fill="#192338"/>
+                </svg>
+                <div class="icon-name">iconBrowse</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.647 2C18.1697 2.00012 22.647 6.47723 22.647 12C22.647 17.5228 18.1697 21.9999 12.647 22H1.32471V3.01562C1.32471 2.45487 1.77958 2 2.34033 2H12.647ZM7.03857 14L6.99951 16H12.5864V14H7.03857ZM6.99951 11H16.9995V9H7.03857L6.99951 11Z" fill="#192338"/>
+                </svg>
+                <div class="icon-name">iconComment</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3.75395 11.8351C3.46361 11.5135 3.69181 11 4.12507 11H19.9321C20.3653 11 20.5936 11.5135 20.3032 11.8351L12.3997 20.589C12.2012 20.8089 11.856 20.8089 11.6575 20.589L3.75395 11.8351Z" fill="#0F101E"/>
+        <path d="M15.8361 13C15.8361 7.47715 11.333 3 5.83614 3C5.20005 3 4.69788 3.05456 4.13614 3.15C3.97326 3.17986 3.84432 3.30477 3.80933 3.46663C3.77433 3.6285 3.84014 3.79552 3.97614 3.89C6.6467 5.762 9.23662 8.81867 9.23614 12.08L15.8361 13Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconAngleFillDecreaseS</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="11.5" fill="url(#paint0_linear_66_10298)" stroke="white"/>
+        <g filter="url(#filter0_d_66_10298)">
+          <path d="M5 7L10.455 19H13.5259L19 7H15.9864L12.0191 16.1792H11.9809L7.99455 7H5Z" fill="white"/>
+        </g>
+        <defs>
+          <filter id="filter0_d_66_10298" x="3" y="5" width="18" height="16" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+            <feOffset/>
+            <feGaussianBlur stdDeviation="1"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.601124 0 0 0 0 0 0 0 0 0.695394 0"/>
+            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_66_10298"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_66_10298" result="shape"/>
+          </filter>
+          <linearGradient id="paint0_linear_66_10298" x1="-11.9954" y1="11.9954" x2="11.9954" y2="35.9862" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#FFBD5B"/>
+            <stop offset="1" stop-color="#FFB84D"/>
+          </linearGradient>
+        </defs>
+                </svg>
+                <div class="icon-name">iconCertificationYellow</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="11.5" fill="url(#paint0_linear_66_10294)" stroke="white"/>
+        <g filter="url(#filter0_d_66_10294)">
+          <path d="M5 7L10.455 19H13.5259L19 7H15.9864L12.0191 16.1792H11.9809L7.99455 7H5Z" fill="white"/>
+        </g>
+        <defs>
+          <filter id="filter0_d_66_10294" x="3" y="5" width="18" height="16" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+            <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+            <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+            <feOffset/>
+            <feGaussianBlur stdDeviation="1"/>
+            <feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0.289256 0 0 0 0 1 0 0 0 0.7 0"/>
+            <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_66_10294"/>
+            <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_66_10294" result="shape"/>
+          </filter>
+          <linearGradient id="paint0_linear_66_10294" x1="-12" y1="12" x2="12" y2="36" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#618FFF"/>
+            <stop offset="1" stop-color="#0D53FF"/>
+          </linearGradient>
+        </defs>
+                </svg>
+                <div class="icon-name">iconCertificationBlue</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM10.8021 7.23437L9.35141 8.64859L12.8742 12.0844L9.37686 15.4933L10.8276 16.9075L15.051 12.7904C15.4516 12.3999 15.4516 11.7667 15.051 11.3762L10.8021 7.23437Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconCircleFillJianTou</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <path d="M4.75395 12.1649C4.46361 12.4865 4.69181 13 5.12507 13H20.9321C21.3653 13 21.5936 12.4865 21.3032 12.1649L13.3997 3.41105C13.2012 3.19114 12.856 3.19114 12.6575 3.41105L4.75395 12.1649Z" fill="#0F101E"/>
+        <path d="M16.8361 11C16.8361 16.5228 12.333 21 6.83614 21C6.20005 21 5.69788 20.9454 5.13614 20.85C4.97326 20.8201 4.84432 20.6952 4.80933 20.5334C4.77433 20.3715 4.84014 20.2045 4.97614 20.11C7.6467 18.238 10.2366 15.1813 10.2361 11.92L16.8361 11Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconIncrease</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <path d="M7.03581 2.65712L6.88593 2.65088L6.65985 2.65482C5.92121 2.69934 5.09284 3.0445 4.31741 3.59643L4.13499 3.73006L4.19622 3.68913C3.26753 4.29161 2.8198 5.0427 2.68838 6.11723C2.39861 9.03203 3.86932 12.2119 6.83918 15.3538C8.83812 17.4642 11.3367 19.0459 13.8818 19.8035C14.9423 20.1186 15.9592 20.2835 16.8733 20.2835C17.9073 20.2835 18.8108 20.0751 19.4677 19.644C20.4369 18.98 21.278 17.5678 21.3306 16.4865L21.3408 16.4041L21.3473 16.3031C21.3604 15.8038 21.1601 15.3869 20.825 15.0304L20.6507 14.8615L20.4916 14.725L20.2712 14.5568L19.8077 14.2407L19.4697 14.028L18.8946 13.681L18.3118 13.338L17.9741 13.1502L17.7682 13.045L17.574 12.9571L17.4757 12.9181L17.3665 12.8797C17.2906 12.8564 17.2313 12.8398 17.1802 12.8273L17.0427 12.7992L16.8684 12.7797L16.6936 12.7746L16.6133 12.7775L16.4726 12.7899L16.3217 12.8112L16.2196 12.8296L16.1018 12.8556C15.5167 13.0221 15.2094 13.2824 14.8105 13.7818L14.615 14.0338L14.401 14.3181L14.299 14.4351L14.2783 14.4508C14.209 14.5042 14.1167 14.538 13.9931 14.5453C13.2654 14.5962 12.0459 13.9557 10.3823 12.4249L10.1957 12.238L10.0206 12.0585L9.70463 11.7202C8.53004 10.42 8.416 9.74019 8.92719 9.0552L8.96199 9.01006L9.00499 8.96706L9.09422 8.89512L9.34749 8.70149C9.90158 8.2661 10.1662 7.86647 10.2368 7.22967C10.329 6.34739 9.90665 5.44918 8.90282 4.12399L8.54207 3.63009L8.38571 3.42935L8.22971 3.24998C7.85608 2.86859 7.48173 2.6898 7.03581 2.65712Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconCircleFillPhoneS</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <path d="M12 2C14.6522 2 17.1959 3.05335 19.0713 4.92871C20.9467 6.80407 22 9.34784 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2ZM11.1328 8.60156C10.8681 8.41246 10.5 8.60239 10.5 8.92773V15.373C10.5002 15.6982 10.8682 15.8873 11.1328 15.6982L15.6445 12.4756C15.8678 12.316 15.8678 11.9837 15.6445 11.8242L11.1328 8.60156Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconPlayFill</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12ZM13.6215 12.2056L16.4138 14.9966L15 16.4112L12.2069 13.6195L9.41382 16.4112L8 14.9966L10.7924 12.2056L8 9.41461L9.41382 8L12.2069 10.7917L15 8L16.4138 9.41461L13.6215 12.2056Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconCircleFillCloseCS</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22ZM13 11.585V7.5H11V12.4142L11.2929 12.7071L14.2929 15.7071L15.7071 14.2929L13 11.585Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconCircleFillClockS</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.0822 4.99996C14.4419 4.99862 12.8698 5.64347 11.7188 6.7897L11.6169 6.88969L11.5047 6.7897C10.3554 5.64781 8.78758 5.00506 7.15157 5.00506C5.51555 5.00506 3.94772 5.64781 2.79839 6.7897C0.400538 9.1502 0.400538 12.968 2.79839 15.3285C5.19623 17.689 11.6169 22.9974 11.6169 22.9974C11.6169 22.9974 18.66 17.0447 20.4864 15.3285C22.3127 13.6123 22.8737 10.9707 21.8978 8.68214C20.922 6.39356 18.6105 4.93007 16.0822 4.99996Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconFilledHeart</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.6861 18.3479C12.5696 18.2866 12.4304 18.2866 12.3139 18.3479L6.45786 21.4265C6.16441 21.5808 5.82143 21.3316 5.87748 21.0049L6.99588 14.4841C7.01813 14.3544 6.97511 14.222 6.88084 14.1301L2.14323 9.51204C1.90582 9.28062 2.03683 8.87743 2.36492 8.82976L8.91213 7.87839C9.04241 7.85946 9.15504 7.77763 9.2133 7.65958L12.1413 1.72679C12.288 1.4295 12.712 1.4295 12.8587 1.72679L15.7867 7.65958C15.845 7.77763 15.9576 7.85946 16.0879 7.87839L22.6351 8.82976C22.9632 8.87743 23.0942 9.28062 22.8568 9.51204L18.1192 14.1301C18.0249 14.222 17.9819 14.3544 18.0041 14.4841L19.1225 21.0049C19.1786 21.3316 18.8356 21.5808 18.5421 21.4265L12.6861 18.3479Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconFilledCollect</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12Z" fill="#0D53FF"/>
+        <path d="M8.08569 12.1567L8.79178 12.8648L11.0076 15.087C11.4056 15.4862 12.0547 15.4777 12.4421 15.0682L16.2263 11.0682L16.9136 10.3418L15.4607 8.96729L14.7735 9.69372L11.6969 12.945L10.208 11.4526L9.50195 10.7445L8.08569 12.1567Z" fill="white"/>
+                </svg>
+                <div class="icon-name">iconCheckCircularFill</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 18V6" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M17 18V6" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconSuspend</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 12V5H12" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M19 12V19H12" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconFullScreen</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 16.0001C3.44772 16.0001 3 15.5524 3 15.0001V10.0001C3 9.44783 3.44772 9.00011 4 9.00011H6L11.3492 4.41508C11.7685 4.05566 12.3998 4.10422 12.7593 4.52354C12.9146 4.70479 13 4.93562 13 5.17433V19.8259C13 20.3782 12.5523 20.8259 12 20.8259C11.7613 20.8259 11.5305 20.7405 11.3492 20.5851L6 16.0001H4Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M15.8789 15.1184C16.5625 14.3853 17 13.2608 17 12C17 10.7565 16.5744 9.64551 15.9069 8.91187" stroke="#0F101E" stroke-width="2"/>
+        <path d="M18.1143 17.636C19.4098 16.3613 20.25 14.3115 20.25 12C20.25 9.77976 19.4748 7.80097 18.2656 6.51855" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconPlay</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 16.0001C3.44772 16.0001 3 15.5524 3 15.0001V10.0001C3 9.44783 3.44772 9.00011 4 9.00011H6L11.3492 4.41508C11.7685 4.05566 12.3998 4.10422 12.7593 4.52354C12.9146 4.70479 13 4.93562 13 5.17433V19.8259C13 20.3782 12.5523 20.8259 12 20.8259C11.7613 20.8259 11.5305 20.7405 11.3492 20.5851L6 16.0001H4Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M17 10L21.9497 14.9497" stroke="#0F101E" stroke-width="2"/>
+        <path d="M21.9497 10L17 14.9497" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconMute</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.6943 12.547C18.9177 12.3875 18.9177 12.0556 18.6943 11.896L8.48252 4.6019C8.21777 4.41279 7.85002 4.60204 7.85002 4.92739L7.85002 19.5157C7.85002 19.841 8.21777 20.0303 8.48252 19.8412L18.6943 12.547Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconPlayRelay</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+        <path d="M15.3158 12.2469C15.5391 12.0874 15.5391 11.7555 15.3158 11.5959L11.004 8.51606C10.7392 8.32696 10.3715 8.51621 10.3715 8.84155V15.0013C10.3715 15.3266 10.7392 15.5159 11.004 15.3268L15.3158 12.2469Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12.5 21H22" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconLongvideo</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8 7C8 4.79086 9.79086 3 12 3C14.2091 3 16 4.79086 16 7V13C16 15.2091 14.2091 17 12 17C9.79086 17 8 15.2091 8 13V7Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M19 17C17.4142 19.4268 14.9984 21 12.1291 21C9.25992 21 6.58579 19.4268 5 17" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconVoiceMike</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_62_9063)">
+        <path d="M14.4648 4.5L16.4648 7.5H20.5V19.5H3.5V7.5H7.53516L9.53516 4.5H14.4648Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 16.5C13.933 16.5 15.5 14.933 15.5 13C15.5 11.067 13.933 9.5 12 9.5C10.067 9.5 8.5 11.067 8.5 13C8.5 14.933 10.067 16.5 12 16.5Z" stroke="#0F101E" stroke-width="2"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_62_9063">
+        <rect width="19" height="17" fill="white" transform="translate(2.5 3.5)"/>
+        </clipPath>
+        </defs>
+                </svg>
+                <div class="icon-name">iconCamera</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 16V11.75C3 6.91751 6.10187 3 12 3C17.8981 3 21 6.91751 21 11.75V16" stroke="#0F101E" stroke-width="2"/>
+        <path d="M3 16C3 14.8954 3.89543 14 5 14C6.10457 14 7 14.8954 7 16V18C7 19.1046 6.10457 20 5 20C3.89543 20 3 19.1046 3 18V16Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M17 16C17 14.8954 17.8954 14 19 14C20.1046 14 21 14.8954 21 16V18C21 19.1046 20.1046 20 19 20C17.8954 20 17 19.1046 17 18V16Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconVoice</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#F3F3F5"/>
+        <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+        <path d="M15.4862 12.0814C15.542 12.0415 15.542 11.9585 15.4862 11.9186L10.8582 8.61295C10.792 8.56567 10.7001 8.61298 10.7001 8.69432V15.3057C10.7001 15.387 10.792 15.4343 10.8582 15.3871L15.4862 12.0814Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconLongVideoPlay</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.9996 21.8203C11.9996 21.8203 6.76885 17.4881 5.47297 15.9652C3.902 14.1218 3.18546 11.6991 3.50096 9.29773C3.81646 6.89634 5.13446 4.74099 7.12829 3.3659C9.51401 1.71791 12.5628 1.3634 15.263 2.42C17.4661 3.2738 19.1911 5.04028 19.9925 7.26299C21.1118 10.2092 20.5431 13.5308 18.5074 15.9368C17.2494 17.4219 11.9996 21.8203 11.9996 21.8203Z" stroke="#0F101E" stroke-width="2"/>
+        <circle cx="12" cy="10" r="3" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconLocation</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.6878 4.43387C19.4547 4.20584 20.1655 4.92591 19.9276 5.68976L15.5833 19.6381C15.3014 20.5433 14.0355 20.5846 13.6952 19.6997L11.1923 13.1923L4.47836 10.5216C3.5967 10.1709 3.65346 8.90432 4.56296 8.63389L18.6878 4.43387Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconNav</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <path d="M14.379 19.8941C18.1951 19.5463 21 18.3824 21 17C21 15.3431 16.9706 14 12 14C7.02944 14 3 15.3431 3 17C3 18.3374 5.62535 19.4704 9.25187 19.8576" stroke="#0F101E" stroke-width="2"/>
+        <path d="M8.47021 22.1604V17.1604L12.1253 19.6604L8.47021 22.1604Z" fill="#0F101E"/>
+        <path d="M2 3H7V10H2" stroke="#0F101E" stroke-width="1.8"/>
+        <path d="M15 3L10 3V10H15" stroke="#0F101E" stroke-width="1.8"/>
+        <path d="M10 6.5H14V10H10V6.5Z" stroke="#0F101E" stroke-width="1.8"/>
+        <path d="M17 3H21V10H17V3Z" stroke="#0F101E" stroke-width="1.8"/>
+        <path d="M2 6.5H6.5" stroke="#0F101E" stroke-width="1.8"/>
+                </svg>
+                <div class="icon-name">icon360</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_62_9015)">
+        <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <path d="M22 14.6632H23V14.0311L22.4291 13.7599L22 14.6632ZM22 8.33682L22.4291 9.24008L23 8.96887V8.33682H22ZM3 5H4V5V4V3C2.89543 3 2 3.89543 2 5H3ZM3 18H4V5H3H2V18H3ZM4 19V18H4H3H2C2 19.1046 2.89543 20 4 20V19ZM21 19V18H4V19V20H21V19ZM22 18H21V19V20C22.1046 20 23 19.1046 23 18H22ZM22 14.6632H21V18H22H23V14.6632H22ZM22 14.6632L22.4291 13.7599C21.5821 13.3576 21 12.4958 21 11.5H20H19C19 13.2966 20.0529 14.8453 21.5709 15.5664L22 14.6632ZM20 11.5H21C21 10.5042 21.5821 9.64242 22.4291 9.24008L22 8.33682L21.5709 7.43356C20.0529 8.15468 19 9.70339 19 11.5H20ZM22 5H21V8.33682H22H23V5H22ZM21 4V5H22H23C23 3.89543 22.1046 3 21 3V4ZM4 4V5H21V4V3H4V4Z" fill="#0F101E"/>
+        </g>
+        <path d="M8.5 8V15.5" stroke="#0F101E" stroke-width="2"/>
+        <defs>
+        <clipPath id="clip0_62_9015">
+        <rect width="24" height="24" fill="white"/>
+        </clipPath>
+        </defs>
+                </svg>
+                <div class="icon-name">iconCoupon</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11.005 5.24584L6.15911 18.3705L1.31324 5.24584" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M14 5V19.8" stroke="#0F101E" stroke-width="2"/>
+        <path d="M14 6H18.5C20.433 6 22 7.567 22 9.5C22 11.433 20.433 13 18.5 13H14L14 6Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M18.5 13L21.5 19.5" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconVR</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.9644 19.8076L12.4822 20.6837L12.482 20.6836L12.9644 19.8076ZM16.353 18.2129L17.353 18.2129L17.353 18.2133L16.353 18.2129ZM15.8325 14.6367L14.8325 14.6367L14.8325 14.6365L15.8325 14.6367ZM16.0522 14.0137L15.3612 13.2909C15.5473 13.113 15.7948 13.0137 16.0522 13.0137L16.0522 14.0137ZM21.4927 14.0137L22.4795 13.8521C22.5269 14.1417 22.4448 14.4375 22.2548 14.6611C22.0648 14.8848 21.7861 15.0137 21.4927 15.0137L21.4927 14.0137ZM19.6899 3.00098L19.6899 2.00098C20.1799 2.00098 20.5977 2.35593 20.6768 2.83943L19.6899 3.00098ZM8.00732 3.00098L8.00732 4.00098C7.45504 4.00098 7.00732 3.55326 7.00732 3.00098L8.00732 3.00098ZM8.00732 3L8.00732 2C8.55961 2 9.00732 2.44772 9.00732 3L8.00732 3ZM4.00244 3L3.00244 3C3.00244 2.44772 3.45016 2 4.00244 2L4.00244 3ZM9.12842 14.0137L9.12842 13.0137C9.25115 13.0137 9.37283 13.0363 9.48738 13.0803L9.12842 14.0137ZM12.9644 19.8076L13.4465 18.9315C13.6867 19.0637 14.158 19.069 14.688 18.7986C14.9321 18.6741 15.1231 18.5204 15.2411 18.3808C15.3666 18.2323 15.353 18.1715 15.353 18.2124L16.353 18.2129L17.353 18.2133C17.3528 18.8047 17.0768 19.3072 16.7686 19.6719C16.4528 20.0454 16.0386 20.3548 15.5969 20.5802C14.7554 21.0095 13.5326 21.2618 12.4822 20.6837L12.9644 19.8076ZM16.353 18.2129L15.353 18.2129C15.353 17.7699 15.2426 17.0787 15.1096 16.363C15.0484 16.0339 14.9782 15.6759 14.9298 15.4078C14.8861 15.1658 14.8325 14.8575 14.8325 14.6367L15.8325 14.6367L16.8325 14.6367C16.8325 14.6183 16.8318 14.6405 16.845 14.734C16.8566 14.8159 16.8743 14.9217 16.8979 15.0524C16.9471 15.3249 17.007 15.6265 17.0759 15.9976C17.2032 16.6826 17.353 17.555 17.353 18.2129L16.353 18.2129ZM15.8325 14.6367L14.8325 14.6365C14.8326 14.2531 14.924 13.7089 15.3612 13.2909L16.0522 14.0137L16.7433 14.7365C16.7996 14.6826 16.824 14.6282 16.8321 14.6036C16.8386 14.584 16.8325 14.5911 16.8325 14.637L15.8325 14.6367ZM16.0522 14.0137L16.0522 13.0137L21.4927 13.0137L21.4927 14.0137L21.4927 15.0137L16.0522 15.0137L16.0522 14.0137ZM21.4927 14.0137L20.5058 14.1752L18.7031 3.16252L19.6899 3.00098L20.6768 2.83943L22.4795 13.8521L21.4927 14.0137ZM19.6899 3.00098L19.6899 4.00098L8.00732 4.00098L8.00732 3.00098L8.00732 2.00098L19.6899 2.00098L19.6899 3.00098ZM8.00732 3.00098L7.00732 3.00098L7.00732 3L8.00732 3L9.00732 3L9.00732 3.00098L8.00732 3.00098ZM8.00732 3L8.00732 4L4.00244 4L4.00244 3L4.00244 2L8.00732 2L8.00732 3ZM4.00244 3L5.00244 3L5.00244 13.1133L4.00244 13.1133L3.00244 13.1133L3.00244 3L4.00244 3ZM4.00244 13.1133L5.00244 13.1133C5.00244 13.0581 4.95806 13.0137 4.90283 13.0137L4.90283 14.0137L4.90283 15.0137C3.85349 15.0137 3.00244 14.1626 3.00244 13.1133L4.00244 13.1133ZM4.90283 14.0137L4.90283 13.0137L9.12842 13.0137L9.12842 14.0137L9.12842 15.0137L4.90283 15.0137L4.90283 14.0137ZM9.12842 14.0137L9.48738 13.0803C11.1928 13.7362 11.9979 15.4301 12.4941 16.6672C12.7831 17.388 12.9385 17.874 13.1564 18.3757C13.2541 18.6006 13.3361 18.7568 13.4059 18.8606C13.4792 18.9698 13.4991 18.9605 13.4467 18.9316L12.9644 19.8076L12.482 20.6836C12.1446 20.4978 11.9098 20.2201 11.7457 19.9759C11.5781 19.7264 11.44 19.4443 11.322 19.1725C11.1084 18.6808 10.8495 17.9396 10.6378 17.4117C10.1325 16.1517 9.58957 15.2624 8.76945 14.947L9.12842 14.0137Z" fill="#0F101E"/>
+        <path d="M7.92193 13.8513L7.92193 3.08168" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconThumbsDown</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.9644 3.21289L12.4822 2.33681L12.482 2.3369L12.9644 3.21289ZM16.353 4.80762H17.353V4.80718L16.353 4.80762ZM15.8325 8.38379H14.8325V8.38402L15.8325 8.38379ZM16.0522 9.00684L15.3612 9.72963C15.5473 9.90754 15.7948 10.0068 16.0522 10.0068V9.00684ZM21.4927 9.00684L22.4795 9.16838C22.5269 8.87879 22.4448 8.58299 22.2548 8.35936C22.0648 8.13573 21.7861 8.00684 21.4927 8.00684V9.00684ZM19.6899 20.0195V21.0195C20.1799 21.0195 20.5977 20.6646 20.6768 20.1811L19.6899 20.0195ZM8.00732 20.0195V19.0195C7.45504 19.0195 7.00732 19.4672 7.00732 20.0195H8.00732ZM8.00732 20.0205V21.0205C8.55961 21.0205 9.00732 20.5728 9.00732 20.0205H8.00732ZM4.00244 20.0205H3.00244C3.00244 20.5728 3.45016 21.0205 4.00244 21.0205V20.0205ZM9.12842 9.00684V10.0068C9.25115 10.0068 9.37283 9.98424 9.48738 9.94019L9.12842 9.00684ZM12.9644 3.21289L13.4465 4.08897C13.6867 3.95677 14.158 3.95146 14.688 4.22189C14.9321 4.34641 15.1231 4.50011 15.2411 4.63972C15.3666 4.78823 15.353 4.84903 15.353 4.80806L16.353 4.80762L17.353 4.80718C17.3528 4.21583 17.0768 3.71332 16.7686 3.34865C16.4528 2.97506 16.0386 2.6657 15.5969 2.44035C14.7554 2.01102 13.5326 1.75872 12.4822 2.33681L12.9644 3.21289ZM16.353 4.80762H15.353C15.353 5.25061 15.2426 5.94184 15.1096 6.65749C15.0484 6.98663 14.9782 7.3446 14.9298 7.61275C14.8861 7.85468 14.8325 8.16297 14.8325 8.38379H15.8325H16.8325C16.8325 8.40225 16.8318 8.38002 16.845 8.28655C16.8566 8.20464 16.8743 8.0988 16.8979 7.96807C16.9471 7.69561 17.007 7.39402 17.0759 7.02286C17.2032 6.3379 17.353 5.46553 17.353 4.80762H16.353ZM15.8325 8.38379L14.8325 8.38402C14.8326 8.76745 14.924 9.31163 15.3612 9.72963L16.0522 9.00684L16.7433 8.28405C16.7996 8.33788 16.824 8.39235 16.8321 8.41687C16.8386 8.43649 16.8325 8.42943 16.8325 8.38355L15.8325 8.38379ZM16.0522 9.00684V10.0068H21.4927V9.00684V8.00684H16.0522V9.00684ZM21.4927 9.00684L20.5058 8.84529L18.7031 19.858L19.6899 20.0195L20.6768 20.1811L22.4795 9.16838L21.4927 9.00684ZM19.6899 20.0195V19.0195H8.00732V20.0195V21.0195H19.6899V20.0195ZM8.00732 20.0195H7.00732V20.0205H8.00732H9.00732V20.0195H8.00732ZM8.00732 20.0205V19.0205H4.00244V20.0205V21.0205H8.00732V20.0205ZM4.00244 20.0205H5.00244V9.90723H4.00244H3.00244V20.0205H4.00244ZM4.00244 9.90723H5.00244C5.00244 9.96246 4.95806 10.0068 4.90283 10.0068V9.00684V8.00684C3.85349 8.00684 3.00244 8.85789 3.00244 9.90723H4.00244ZM4.90283 9.00684V10.0068H9.12842V9.00684V8.00684H4.90283V9.00684ZM9.12842 9.00684L9.48738 9.94019C11.1928 9.28427 11.9979 7.59045 12.4941 6.35326C12.7831 5.63254 12.9385 5.14654 13.1564 4.64481C13.2541 4.41991 13.3361 4.26371 13.4059 4.1599C13.4792 4.05072 13.4991 4.06004 13.4467 4.08888L12.9644 3.21289L12.482 2.3369C12.1446 2.52267 11.9098 2.8004 11.7457 3.04457C11.5781 3.29411 11.44 3.57621 11.322 3.84803C11.1084 4.33974 10.8495 5.08088 10.6378 5.60876C10.1325 6.86878 9.58957 7.75807 8.76945 8.07348L9.12842 9.00684Z" fill="#0F101E"/>
+        <path d="M7.92193 9.16919V19.9388" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconThumbsUp</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <path d="M12.5547 4.3698C12.2188 4.14587 11.7812 4.14587 11.4453 4.3698L4.4453 9.03647C4.1671 9.22193 4 9.53416 4 9.86852L4 19C4 19.5523 4.44772 20 5 20H19C19.5523 20 20 19.5523 20 19V9.86852C20 9.53416 19.8329 9.22193 19.5547 9.03647L12.5547 4.3698Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconHome</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="3" y="4" width="6" height="6" rx="1" stroke="#0F101E" stroke-width="2"/>
+        <rect x="3" y="14" width="6" height="6" rx="1" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 4.5H21" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 14.5H21" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 9.5H21" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 19.5H21" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconTabulation</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5.41496 5.65079C4.85896 5.00212 5.31987 4 6.17422 4H17.8258C18.6801 4 19.141 5.00212 18.585 5.65079L14.2407 10.7191C14.0854 10.9004 14 11.1312 14 11.3699V19.0979C14 19.4906 13.568 19.73 13.235 19.5219L10.235 17.6469C10.0888 17.5555 10 17.3953 10 17.2229V11.3699C10 11.1312 9.91461 10.9004 9.75926 10.7191L5.41496 5.65079Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconFilter</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 9C3 8.44772 3.44772 8 4 8H20C20.5523 8 21 8.44772 21 9V19C21 19.5523 20.5523 20 20 20H4C3.44772 20 3 19.5523 3 19V9Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M16 3C17.1046 3 18 3.89543 18 5V7H16V5H8V7H6V5C6 3.89543 6.89543 3 8 3H16Z" fill="#0F101E"/>
+        <path d="M7 13H17V11H7V13Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconSuitcase</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12.5 3C6.98078 7.73076 6.98078 16.2692 12.5 21" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12.5 3C16.8446 8.21352 16.8446 15.7865 12.5 21" stroke="#0F101E" stroke-width="2"/>
+        <path d="M3 12H12H21" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconGlobe</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 6.5H19" stroke="#0F101E" stroke-width="2"/>
+        <path d="M5 12H19" stroke="#0F101E" stroke-width="2"/>
+        <path d="M5 17H19" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconMove</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <circle cx="12" cy="9" r="5" stroke="#0F101E" stroke-width="2"/>
+        <path d="M19.7605 20.0496C18.8898 16.574 15.7455 14 12 14C8.25668 14 5.11387 16.5709 4.24097 20.0434" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconVip</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="4" width="6" height="6" rx="1" stroke="#0F101E" stroke-width="2"/>
+        <rect x="14" y="4" width="6" height="6" rx="1" stroke="#0F101E" stroke-width="2"/>
+        <rect x="4" y="14" width="6" height="6" rx="1" stroke="#0F101E" stroke-width="2"/>
+        <rect x="14" y="14" width="6" height="6" rx="1" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconGrid</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <g clip-path="url(#clip0_62_8919)">
+        <path d="M11 2.5V14H13V2.5H11Z" fill="#0F101E"/>
+        <path d="M8.5 12L12 16L15.5 12H8.5Z" fill="#0F101E"/>
+        <path d="M17 8H20C20.5523 8 21 8.44772 21 9V20C21 20.5523 20.5523 21 20 21H4C3.44772 21 3 20.5523 3 20V9C3 8.44772 3.44772 8 4 8H7" stroke="#0F101E" stroke-width="2"/>
+        </g>
+        <defs>
+        <clipPath id="clip0_62_8919">
+        <rect width="24" height="24" fill="white"/>
+        </clipPath>
+        </defs>
+                </svg>
+                <div class="icon-name">iconDownload</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M9.1667 15.86L3.59089 16.8907C3.28355 16.9475 3 16.7116 3 16.399V4.41597C3 4.17488 3.17204 3.96812 3.40911 3.9243L13.6609 2.02915C13.9683 1.97234 14.2518 2.20827 14.2518 2.52082V6.28246V7.47353" stroke="#0F101E" stroke-width="2"/>
+        <path d="M21 16.9756V18.5971C21 18.8323 20.8361 19.0357 20.6062 19.0857L10.1062 21.3683C9.79456 21.436 9.5 21.1986 9.5 20.8797V8.90303C9.5 8.66782 9.66394 8.46441 9.89379 8.41445L14.4225 7.42993" stroke="#0F101E" stroke-width="2"/>
+        <path d="M21.0869 5.11743C21.3354 6.10399 22.0436 6.81455 23.0078 7.05786L23.6221 7.21313L23.7646 8.12231L23.1504 8.5061C22.1129 9.15388 21.3516 10.2099 21.0898 11.3459L20.4873 13.9612L19.5156 13.9709L18.9131 11.5803C18.6646 10.5938 17.9564 9.8832 16.9922 9.63989L16.3779 9.48462L16.2354 8.57544L16.8496 8.19165C17.8871 7.54387 18.6484 6.48785 18.9102 5.35181L19.5127 2.73657L20.4844 2.72681L21.0869 5.11743Z" fill="#0F101E" stroke="white" stroke-linejoin="bevel"/>
+        <path d="M13.2554 6.67063L15.25 6.2666V8.2723L14.5426 8.42435L13.2554 6.67063Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconIndividualization</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 5C3 4.44772 3.44772 4 4 4H20C20.5523 4 21 4.44772 21 5V19C21 19.5523 20.5523 20 20 20H4C3.44772 20 3 19.5523 3 19V5Z" stroke="#0F101E" stroke-width="2"/>
+        <circle cx="7.5" cy="8.5" r="1.5" fill="#0F101E"/>
+        <path d="M3 13C5.42107 15.6901 9.63187 15.7497 12.1209 13.1224C14.5188 10.5913 18.5346 10.5346 21 13" stroke="#0F101E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconPicture</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M4 7C4 6.44772 4.44772 6 5 6H20C20.5523 6 21 6.44772 21 7V19C21 19.5523 20.5523 20 20 20H5C4.44772 20 4 19.5523 4 19V7Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M5 11H21" stroke="#0F101E" stroke-width="2"/>
+        <path d="M9 4V9" stroke="#0F101E" stroke-width="2"/>
+        <path d="M16 4V9" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconCalendar</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M5 21V10" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 21V4" stroke="#0F101E" stroke-width="2"/>
+        <path d="M19 21V12" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconLive</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12.5047 17.7524C12.5017 17.7509 12.4983 17.7509 12.4953 17.7524L7.04564 20.6175C6.75219 20.7718 6.40922 20.5226 6.46526 20.1959L7.50606 14.1275C7.50662 14.1243 7.50555 14.121 7.50319 14.1187L3.09429 9.82105C2.85688 9.58964 2.98788 9.18645 3.31597 9.13877L9.40893 8.25342C9.41218 8.25294 9.415 8.2509 9.41645 8.24795L12.1413 2.72679C12.288 2.4295 12.712 2.4295 12.8587 2.72679L15.5835 8.24795C15.585 8.2509 15.5878 8.25294 15.5911 8.25342L21.684 9.13877C22.0121 9.18645 22.1431 9.58964 21.9057 9.82105L17.4968 14.1187C17.4945 14.121 17.4934 14.1243 17.4939 14.1275L18.5347 20.1959C18.5908 20.5226 18.2478 20.7718 17.9544 20.6175L12.5047 17.7524Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconCollect</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M21 10L12.5887 4.39246C12.2359 4.15728 11.7732 4.17012 11.434 4.42451L4.4 9.7C4.14819 9.88885 4 10.1852 4 10.5L4 19C4 19.5523 4.44772 20 5 20H10.5" stroke="#0F101E" stroke-width="2"/>
+        <path d="M15.5 17H21.5" stroke="#0F101E" stroke-width="2" stroke-linecap="square"/>
+        <path d="M18.5 14V20" stroke="#0F101E" stroke-width="2" stroke-linecap="square"/>
+                </svg>
+                <div class="icon-name">iconAdd</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 14V12.5C13.2426 12.5 14.25 11.4926 14.25 10.25C14.25 9.00736 13.2426 8 12 8C10.7574 8 9.75 9.00736 9.75 10.25" stroke="#0F101E" stroke-width="2"/>
+        <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 15V17" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconQuestion</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.5 3.5C8.5 2.94772 8.94772 2.5 9.5 2.5L19.5 2.5C20.0523 2.5 20.5 2.94772 20.5 3.5V15.5C20.5 16.0523 20.0523 16.5 19.5 16.5H9.5C8.94772 16.5 8.5 16.0523 8.5 15.5L8.5 3.5Z" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+        <path d="M8.5 7H5C4.44772 7 4 7.44772 4 8L4 20C4 20.5523 4.44772 21 5 21H15C15.5523 21 16 20.5523 16 20V16.5" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconCopy</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.4085 5.00213C14.9502 5.00095 13.5526 5.57423 12.5294 6.59327L12.4387 6.68216L12.339 6.59327C11.3172 5.5781 9.92338 5.00667 8.46892 5.00667C7.01445 5.00667 5.6206 5.5781 4.59882 6.59327C2.46706 8.69182 2.46706 12.086 4.59882 14.1845C6.73057 16.2831 12.4387 21.0024 12.4387 21.0024C12.4387 21.0024 18.7003 15.7102 20.3239 14.1845C21.9476 12.6588 22.4463 10.3103 21.5788 8.2757C20.7112 6.24108 18.6563 4.94 16.4085 5.00213Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconHeart</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M11 21H5C4.44772 21 4 20.5523 4 20V4C4 3.44772 4.44772 3 5 3L19 3C19.5523 3 20 3.44772 20 4V9" stroke="#0F101E" stroke-width="2"/>
+        <circle cx="15" cy="15" r="4" stroke="#0F101E" stroke-width="2"/>
+        <path d="M18 18L21 21" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconLookup</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M14.6567 6.34326L8.99988 12.0001L14.6567 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleLeft</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 6.34326L15.6569 12.0001L10 17.657" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleRight</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect opacity="0.01" width="24" height="24" fill="#0F101E"/>
+        <circle cx="5" cy="12" r="2" fill="#0F101E"/>
+        <circle cx="12" cy="12" r="2" fill="#0F101E"/>
+        <circle cx="19" cy="12" r="2" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconLeave</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.34326 9L12.0001 14.6569L17.657 9" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleDown</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 20H21" stroke="#0F101E" stroke-width="2"/>
+        <path d="M13.9749 3.48969C14.9512 2.51338 16.5341 2.51338 17.5104 3.48969C18.4868 4.466 18.4868 6.04891 17.5104 7.02522L8.69101 15.8447C8.49208 16.0436 8.21856 16.1495 7.93753 16.1365L5.45518 16.0212C5.19726 16.0093 4.99088 15.8029 4.97891 15.545L4.86366 13.0626C4.85062 12.7816 4.95655 12.508 5.15548 12.3091L13.9749 3.48969Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconPen</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M20 10.75V19C20 19.5523 19.5523 20 19 20H5C4.44772 20 4 19.5523 4 19V5C4 4.44772 4.44772 4 5 4H13" stroke="#0F101E" stroke-width="2"/>
+        <path d="M11 13.5L20 4" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconEdit</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 7.5H15" stroke="#0F101E" stroke-width="2"/>
+        <path d="M3.5 4C3.5 3.44772 3.94772 3 4.5 3H15.9959C15.9985 3 16.0011 3.00105 16.0029 3.00293L20.4971 7.49707C20.4989 7.49895 20.5 7.50149 20.5 7.50414V20C20.5 20.5523 20.0523 21 19.5 21H4.5C3.94772 21 3.5 20.5523 3.5 20V4Z" stroke="#0F101E" stroke-width="2"/>
+        <path d="M7 12H12" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconFile</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 10.5V17.5" stroke="#0F101E" stroke-width="2"/>
+        <path d="M12 6.5V9" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconWarning</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="4" y="3" width="16" height="17" rx="1" stroke="#0F101E" stroke-width="2"/>
+        <path d="M7 7.5H15" stroke="#0F101E" stroke-width="2"/>
+        <path d="M7 11.5H12" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconSingleText</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 7.5L12 12L15 15" stroke="#0F101E" stroke-width="2"/>
+        <circle cx="12" cy="12" r="9" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconClock</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M6.34314 14.6567L12 8.99988L17.6568 14.6567" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconAngleUp</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 4.5L3 18.5L3.5624 18.4297C6.45594 18.068 9.3918 18.5709 12 19.875C14.6082 18.5709 17.5441 18.068 20.4376 18.4297L21 18.5L21 4.5C18.089 3.85311 15.0441 4.22796 12.3769 5.56155L12 5.75L11.6231 5.56155C8.95593 4.22796 5.91099 3.85311 3 4.5Z" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M12 5.5V12" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconRead</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.5 16L20 12L23.5 16H16.5Z" fill="#0F101E"/>
+        <path d="M20 15V22" stroke="#0F101E" stroke-width="2"/>
+        <path d="M15 21H5C4.44771 21 4 20.5523 4 20V4C4 3.44772 4.44772 3 5 3L19 3C19.5523 3 20 3.44772 20 4V9" stroke="#0F101E" stroke-width="2"/>
+        <path d="M7.5 7.47917H12.8333" stroke="#0F101E" stroke-width="2"/>
+        <path d="M7.5 11.4792H10.8333" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconBarChart</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.9793 5.77563L9.96191 13.6251" stroke="#0F101E" stroke-width="2" stroke-linecap="square"/>
+        <path d="M19 9.75V19C19 19.5523 18.5523 20 18 20H5C4.44772 20 4 19.5523 4 19V6C4 5.44772 4.44772 5 5 5H9" stroke="#0F101E" stroke-width="2"/>
+        <path d="M16.5344 7.77046L20.0688 4H13L16.5344 7.77046Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconShare</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M8.62222 4.35962C8.25434 4.08306 7.82875 4 7.41318 4C6.32392 4 5.0924 5.4081 5.00002 5.5C3.44301 7.05749 4.3455 11.9236 8.70887 16.2872C12.1903 19.7659 15.5445 21 17.3591 21C19.5 21 21.0475 18.3313 21 17.2C20.9525 16.0687 17.7384 14.5 17 14.5C16.0368 14.5 16 15.6 15.5 15.8C15 16 13.9797 15.4799 12 13.5C9.98431 11.4846 9.6325 10.3594 9.61317 10.1847C9.59384 10.01 11 9 11 8C11 7 8.90908 4.57528 8.62222 4.35962Z" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconPhone</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M18.537 19.567C16.7224 21.1393 14.401 22.0033 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2C17.523 2 22 6.477 22 12C22 14.136 21.33 16.116 20.19 17.74L17.0083 12.0149C17.0046 12.0082 17.0094 12 17.017 12H20C19.9997 8.19884 17.3247 4.92275 13.6003 4.16236C9.876 3.40197 6.13085 5.36726 4.64052 8.86408C3.15019 12.3609 4.32625 16.4236 7.45408 18.5836C10.5819 20.7435 14.7978 20.4043 17.54 17.772L18.537 19.567Z" fill="#0F101E"/>
+                </svg>
+                <div class="icon-name">iconRefresh</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M7 7L17 17" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+        <path d="M17 7L7 17" stroke="#0F101E" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+                </svg>
+                <div class="icon-name">iconClose</div>
+            </div>
+            
+
+            <div class="icon-item">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 15V3" stroke="#0F101E" stroke-width="2"/>
+        <path d="M20 8L12 16L4 8" stroke="#0F101E" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M5 20H19" stroke="#0F101E" stroke-width="2"/>
+                </svg>
+                <div class="icon-name">iconStepOn</div>
+            </div>
+            
+        </div>
+    </div>
+
+    <script>
+        // Copy icon name on click
+        document.querySelectorAll('.icon-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const iconName = item.querySelector('.icon-name').textContent;
+                navigator.clipboard.writeText(iconName).then(() => {
+                    const originalText = item.querySelector('.icon-name').textContent;
+                    item.querySelector('.icon-name').textContent = 'Copied!';
+                    setTimeout(() => {
+                        item.querySelector('.icon-name').textContent = originalText;
+                    }, 1000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

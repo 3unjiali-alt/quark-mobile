@@ -1,0 +1,209 @@
+{
+  "component": "Tag",
+  "description": "Tag component Code Connect mapping for Figma to React conversion, including TabPlay (playback time) and Number (colorful number tags 1-4)",
+  "figmaComponent": {
+    "nodeType": "COMPONENT_SET",
+    "componentName": "Tag",
+    "fileKey": "15jHUHJ7kliyerX4uIaGxo",
+    "nodeId": "95-497"
+  },
+  "reactComponent": {
+    "import": "import { Tag } from '@/components/Tag'",
+    "component": "Tag"
+  },
+  "propsMapping": {
+    "size": {
+      "figmaProp": "size",
+      "reactProp": "size",
+      "values": {
+        "s": "s",
+        "m": "m"
+      }
+    },
+    "colour": {
+      "figmaProp": "colour",
+      "reactProp": "color",
+      "values": {
+        "official": "gold"
+      }
+    },
+    "type": {
+      "figmaProp": "type",
+      "reactProp": "variant",
+      "values": {
+        "weak": "weak",
+        "strong": "strong",
+        "number": "number",
+        "tagplay": "tagplay"
+      }
+    },
+    "text": {
+      "figmaProp": "text",
+      "reactProp": "children",
+      "type": "string"
+    },
+    "icon": {
+      "figmaProp": "icon",
+      "reactProp": "icon",
+      "type": "string"
+    },
+    "showIcon": {
+      "figmaProp": "showIcon",
+      "reactProp": "showIcon",
+      "type": "boolean"
+    },
+    "time": {
+      "figmaProp": "time",
+      "reactProp": "time",
+      "type": "string",
+      "default": "06:32"
+    },
+    "number": {
+      "figmaProp": "number",
+      "reactProp": "number",
+      "type": "string",
+      "values": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    },
+    "numberValue": {
+      "figmaProp": "numberValue",
+      "reactProp": "number",
+      "type": "string",
+      "values": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
+      }
+    }
+  },
+  "styleMappings": {
+    "colors": {
+      "weak-green": { "bg": "rgba(0, 195, 171, 0.1)", "text": "#00C3AB" },
+      "weak-red": { "bg": "rgba(255, 89, 77, 0.1)", "text": "#FF594D" },
+      "weak-orange": { "bg": "rgba(255, 111, 61, 0.1)", "text": "#FF6F3D" },
+      "weak-yellow": { "bg": "rgba(251, 147, 0, 0.1)", "text": "#FB9300" },
+      "weak-primary": { "bg": "rgba(13, 83, 255, 0.1)", "text": "#0D53FF" },
+      "weak-gold": { "bg": "rgba(250, 148, 38, 0.1)", "text": "#C4823D" },
+      "weak-government": { "bg": "rgba(255, 0, 47, 0.1)", "text": "#FF002F" },
+      "weak-black-light": { "bg": "#F8F8FA", "text": "#62697A" },
+      "strong-green": { "bg": "#00C3AB", "text": "#FFFFFF" },
+      "strong-red": { "bg": "#FF594D", "text": "#FFFFFF" },
+      "strong-orange": { "bg": "#FF6F3D", "text": "#FFFFFF" },
+      "strong-yellow": { "bg": "#FB9300", "text": "#FFFFFF" },
+      "strong-primary": { "bg": "#0D53FF", "text": "#FFFFFF" },
+      "strong-gold": { "bg": "#DCB470", "text": "#FFFFFF" },
+      "strong-government": { "bg": "#006400", "text": "#FFFFFF" },
+      "strong-official": { "bg": "linear-gradient(to left, #f7eac2, #f1dda1)", "text": "#513d25" },
+      "strong-black-light": { "bg": "#3E4257", "text": "#FFFFFF" },
+      "tagplay": { "bg": "rgba(15, 16, 30, 0.4)", "text": "#FFFFFF", "font": "Alibaba Sans" },
+      "number-1": { "bg": "#f7d39e", "text": "#aa6319", "font": "Alibaba Sans" },
+      "number-2": { "bg": "#c6d3f4", "text": "#5d6186", "font": "Alibaba Sans" },
+      "number-3": { "bg": "#eebe95", "text": "#845831", "font": "Alibaba Sans" },
+      "number-4": { "bg": "#f8f8fa", "text": "#62697a", "font": "Alibaba Sans" }
+    }
+  },
+  "autoLayoutMappings": {
+    "direction": "HORIZONTAL",
+    "padding": "spacing/gap-s",
+    "gap": "spacing/gap-xs",
+    "alignment": "CENTER",
+    "css": {
+      "display": "flex",
+      "flexDirection": "row",
+      "padding": "var(--spacing-gap-s)",
+      "gap": "var(--spacing-gap-xs)",
+      "alignItems": "center",
+      "width": "fit-content",
+      "height": "auto"
+    }
+  },
+  "states": {
+    "default": {
+      "styleOverrides": {}
+    },
+    "weak": {
+      "styleOverrides": {
+        "backgroundColor": "color/bg/gold-weak",
+        "textColor": "color/text/gold"
+      },
+      "css": {
+        "backgroundColor": "var(--color-bg-gold-weak)",
+        "color": "var(--color-text-gold)"
+      }
+    },
+    "tagplay": {
+      "styleOverrides": {
+        "backgroundColor": "bg/play",
+        "textColor": "text/white",
+        "fontFamily": "Alibaba Sans"
+      },
+      "css": {
+        "backgroundColor": "rgba(15, 16, 30, 0.4)",
+        "color": "#FFFFFF",
+        "fontFamily": "Alibaba Sans"
+      }
+    },
+    "number-1": {
+      "styleOverrides": {
+        "backgroundColor": "number-1-bg",
+        "textColor": "number-1-text"
+      },
+      "css": {
+        "backgroundColor": "#f7d39e",
+        "color": "#aa6319"
+      }
+    },
+    "number-2": {
+      "styleOverrides": {
+        "backgroundColor": "number-2-bg",
+        "textColor": "number-2-text"
+      },
+      "css": {
+        "backgroundColor": "#c6d3f4",
+        "color": "#5d6186"
+      }
+    },
+    "number-3": {
+      "styleOverrides": {
+        "backgroundColor": "number-3-bg",
+        "textColor": "number-3-text"
+      },
+      "css": {
+        "backgroundColor": "#eebe95",
+        "color": "#845831"
+      }
+    },
+    "number-4": {
+      "styleOverrides": {
+        "backgroundColor": "number-4-bg",
+        "textColor": "number-4-text"
+      },
+      "css": {
+        "backgroundColor": "#f8f8fa",
+        "color": "#62697a"
+      }
+    }
+  },
+  "codeExamples": {
+    "basic": "<Tag>Default Tag</Tag>",
+    "withSize": "<Tag size=\"s\">Small Tag</Tag>",
+    "withColor": "<Tag color=\"green\">Green Tag</Tag>",
+    "withType": "<Tag variant=\"weak\">Weak Tag</Tag>",
+    "complex": "<Tag size=\"m\" color=\"primary\" variant=\"strong\" showIcon={true} icon=\"IconCheck\">Complex Tag</Tag>",
+    "tagplay": "<Tag variant=\"tagplay\" time=\"06:32\" />",
+    "tagplaySmall": "<Tag variant=\"tagplay\" size=\"s\" time=\"06:32\" />",
+    "tagplayNoIcon": "<Tag variant=\"tagplay\" icon={false} time=\"06:32\" />",
+    "number1": "<Tag variant=\"number\" number=\"1\" />",
+    "number2": "<Tag variant=\"number\" number=\"2\" />",
+    "number3": "<Tag variant=\"number\" number=\"3\" />",
+    "number4": "<Tag variant=\"number\" number=\"4\" />",
+    "numberSmall": "<Tag variant=\"number\" number=\"1\" size=\"s\" />",
+    "figmaNumber1": "<Number number=\"1\" size=\"m\" />",
+    "figmaNumber2": "<Number number=\"2\" size=\"s\" />"
+  }
+}

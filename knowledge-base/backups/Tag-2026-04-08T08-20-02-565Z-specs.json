@@ -1,0 +1,1158 @@
+{
+  "button": {
+    "component": "Button",
+    "description": "Button component with multiple sizes and styles for user interactions",
+    "variants": {
+      "size": {
+        "type": "enum",
+        "values": [
+          "XS",
+          "S",
+          "M",
+          "L"
+        ],
+        "default": "M"
+      },
+      "style": {
+        "type": "enum",
+        "values": [
+          "Default",
+          "Primary",
+          "Weak",
+          "Disable"
+        ],
+        "default": "Primary"
+      }
+    },
+    "properties": {
+      "disabled": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether the button is disabled"
+      },
+      "loading": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether the button is in loading state"
+      },
+      "onClick": {
+        "type": "function",
+        "description": "Click handler function"
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/3",
+      "gap": "spacing/2",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "fit-content",
+        "height": "auto"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      },
+      "hover": {
+        "styleOverrides": {
+          "backgroundColor": "color/brand/primary-hover"
+        }
+      },
+      "disabled": {
+        "styleOverrides": {
+          "opacity": 0.5,
+          "cursor": "not-allowed"
+        }
+      },
+      "loading": {
+        "styleOverrides": {
+          "opacity": 0.8
+        }
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "Button",
+      "propsMapping": {
+        "size": "size",
+        "style": "variant",
+        "disabled": "disabled",
+        "loading": "loading"
+      }
+    }
+  },
+  "input": {
+    "component": "Input",
+    "description": "Input component for text entry with various styles and states",
+    "variants": {
+      "style": {
+        "type": "enum",
+        "values": [
+          "Gray-bg",
+          "Line"
+        ],
+        "default": "Line"
+      },
+      "status": {
+        "type": "enum",
+        "values": [
+          "Default",
+          "Input",
+          "Down"
+        ],
+        "default": "Default"
+      },
+      "size": {
+        "type": "enum",
+        "values": [
+          "S",
+          "M",
+          "L"
+        ],
+        "default": "M"
+      }
+    },
+    "properties": {
+      "placeholder": {
+        "type": "string",
+        "default": "",
+        "description": "Placeholder text"
+      },
+      "value": {
+        "type": "string",
+        "default": "",
+        "description": "Input value"
+      },
+      "disabled": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether the input is disabled"
+      },
+      "error": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether the input has an error"
+      },
+      "onChange": {
+        "type": "function",
+        "description": "Change handler function"
+      }
+    },
+    "autoLayout": {
+      "direction": "VERTICAL",
+      "padding": "spacing/0",
+      "gap": "spacing/1",
+      "alignment": "stretch",
+      "sizing": {
+        "width": "100%",
+        "height": "auto"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      },
+      "focus": {
+        "styleOverrides": {
+          "borderColor": "color/brand/primary"
+        }
+      },
+      "disabled": {
+        "styleOverrides": {
+          "backgroundColor": "color/bg/tertiary",
+          "cursor": "not-allowed"
+        }
+      },
+      "error": {
+        "styleOverrides": {
+          "borderColor": "color/status/error"
+        }
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "Input",
+      "propsMapping": {
+        "style": "variant",
+        "status": "state",
+        "placeholder": "placeholder",
+        "size": "size"
+      }
+    }
+  },
+  "icon": {
+    "component": "Icon",
+    "description": "Icon component for displaying vector icons from Figma design system (Icon Library)",
+    "variants": {
+      "size": {
+        "type": "enum",
+        "values": [
+          "XS",
+          "S",
+          "M",
+          "L"
+        ],
+        "default": "M",
+        "description": "Icon sizes: XS(14px), S(16px), M(20px), L(24px)"
+      },
+      "style": {
+        "type": "enum",
+        "values": [
+          "Default",
+          "Primary",
+          "Secondary",
+          "Filled",
+          "CircleFill"
+        ],
+        "default": "Default"
+      }
+    },
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "Icon name or identifier (e.g., 'IconSearch', 'IconClose', 'IconHome')"
+      },
+      "color": {
+        "type": "string",
+        "description": "Icon color token (e.g., 'color/brand/primary')"
+      },
+      "size": {
+        "type": "string",
+        "description": "Icon size variant (XS: 14px, S: 16px, M: 20px, L: 24px)"
+      }
+    },
+    "iconLibrary": {
+      "standard": {
+        "navigation": [
+          "IconBack",
+          "IconArrowLeft",
+          "IconArrowRight",
+          "IconArrowSort",
+          "IconAngleUp",
+          "IconAngleDown",
+          "IconAngleLeft",
+          "IconAngleRight",
+          "IconAngleUpFill",
+          "IconAngleDownFill",
+          "IconAngleLeftFill",
+          "IconAngleRightFill",
+          "IconAngleFillDecreaseS",
+          "IconFilterArrows",
+          "IconSwapVertical",
+          "IconStepOn",
+          "IconExpend",
+          "IconBaseNarrow",
+          "IconRevoke",
+          "IconUpload",
+          "IconNav",
+          "IconLocation"
+        ],
+        "action": [
+          "IconSearch",
+          "IconPlus",
+          "IconAdd",
+          "IconClose",
+          "IconDelete",
+          "IconCopy",
+          "IconEdit",
+          "IconPen",
+          "IconRefresh",
+          "IconFilter",
+          "IconGrid",
+          "IconTabulation",
+          "IconMove",
+          "IconLookup",
+          "IconShare",
+          "IconDownload",
+          "IconQrcode",
+          "IconSwitch"
+        ],
+        "media": [
+          "IconPlay",
+          "IconPlayFill",
+          "IconSuspend",
+          "IconLongVideoPlay",
+          "IconVoice",
+          "IconVoiceMike",
+          "IconCamera",
+          "IconMute",
+          "IconFullScreen",
+          "IconPlayRelay",
+          "IconLongvideo"
+        ],
+        "status": [
+          "IconCheckCircularFill",
+          "IconWarning",
+          "IconQuestion",
+          "IconClock",
+          "IconCircleFillClockS",
+          "IconCircleFillPhoneS",
+          "IconCircleFillLocationS",
+          "IconCircleFillCloseCS",
+          "IconCircleFillFireS",
+          "IconCircleFillPlaySOne"
+        ],
+        "content": [
+          "IconHome",
+          "IconHeart",
+          "IconFilledHeart",
+          "IconCollect",
+          "IconFilledCollect",
+          "IconThumbsUp",
+          "IconThumbsDown",
+          "IconLive",
+          "IconRead",
+          "IconPicture",
+          "IconFile",
+          "IconCalendar",
+          "IconVip",
+          "IconGlobe",
+          "IconSuitcase",
+          "IconPhone",
+          "IconIndividualization"
+        ],
+        "business": [
+          "IconCousultingService",
+          "Icon360",
+          "IconCoupon",
+          "IconVR"
+        ]
+      },
+      "chinese": {
+        "description": "中文命名的业务图标（双色/单色）",
+        "items": [
+          "双色/背单词",
+          "双色/美食",
+          "双色/招生电话",
+          "双色/合同",
+          "双色/搜索",
+          "双色/压缩包",
+          "双色/权威问答",
+          "双色/表格",
+          "双色/录取预测",
+          "双色/更多",
+          "双色/专业简介",
+          "双色/名师指导",
+          "双色/文件",
+          "双色/省控线",
+          "双色/填报指南",
+          "双色/心得体会",
+          "双色/查大学",
+          "双色/配置",
+          "双色/实习",
+          "双色/官网",
+          "双色/党员工作",
+          "双色/学习",
+          "双色/招生答疑",
+          "双色/排行",
+          "双色/数据",
+          "双色/职业查询",
+          "双色/地图",
+          "双色/真题",
+          "双色/查通知书",
+          "双色/病因",
+          "双色/同分去向",
+          "双色/查专业",
+          "双色/校园生活",
+          "双色/高考直播",
+          "双色/育儿",
+          "双色/性格测试",
+          "双色/治疗",
+          "双色/音乐",
+          "双色/高校pk",
+          "双色/校园风光",
+          "单色/通用/菜单",
+          "单色/通用/多窗口",
+          "单色/通用/语音-声波",
+          "单色/通用/toolbox",
+          "单色/面状/评论",
+          "单色/面状/浏览",
+          "单色/面状/认证-蓝",
+          "单色/面状/认证-黄"
+        ]
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/0",
+      "gap": "spacing/0",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "fit-content",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      },
+      "hover": {
+        "styleOverrides": {
+          "opacity": 0.8
+        }
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "Icon",
+      "propsMapping": {
+        "size": "size",
+        "style": "variant",
+        "name": "iconName"
+      }
+    }
+  },
+  "image": {
+    "component": "Image",
+    "description": "Image component for displaying images with various aspect ratios, sizes, and layouts",
+    "variants": {
+      "aspectRatio": {
+        "type": "enum",
+        "values": [
+          "1:1",
+          "3:2",
+          "3:4",
+          "16:9",
+          "max",
+          "app"
+        ],
+        "default": "1:1",
+        "description": "Aspect ratio of the image container"
+      },
+      "size": {
+        "type": "enum",
+        "values": [
+          "xxs",
+          "xs",
+          "s",
+          "s2",
+          "m",
+          "m2",
+          "l",
+          "xl",
+          "xxl"
+        ],
+        "default": "m",
+        "description": "Size variant of the image"
+      },
+      "layout": {
+        "type": "enum",
+        "values": [
+          "single",
+          "slide-image",
+          "two-image",
+          "three-image",
+          "six-image",
+          "nine-image",
+          "three-nowrap-image"
+        ],
+        "default": "single",
+        "description": "Layout pattern for multiple images"
+      },
+      "shape": {
+        "type": "enum",
+        "values": [
+          "rectangle",
+          "rounded",
+          "circle"
+        ],
+        "default": "rounded",
+        "description": "Shape of the image container"
+      },
+      "fit": {
+        "type": "enum",
+        "values": [
+          "cover",
+          "contain",
+          "stretch"
+        ],
+        "default": "cover",
+        "description": "How the image fits within its container"
+      },
+      "shadow": {
+        "type": "enum",
+        "values": [
+          "none",
+          "inner-small",
+          "inner-medium"
+        ],
+        "default": "inner-small",
+        "description": "Inner shadow effect on the image"
+      }
+    },
+    "properties": {
+      "src": {
+        "type": "string",
+        "description": "Image source URL"
+      },
+      "alt": {
+        "type": "string",
+        "description": "Alternative text for accessibility"
+      },
+      "images": {
+        "type": "array",
+        "description": "Array of image URLs for multi-image layouts"
+      },
+      "tag": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to show a tag on the image (Profile variant)"
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/0",
+      "gap": "spacing/0",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "fit-content",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      },
+      "loading": {
+        "styleOverrides": {
+          "opacity": 0.5
+        }
+      },
+      "hover": {
+        "styleOverrides": {
+          "opacity": 0.8
+        }
+      },
+      "shadow-inner-small": {
+        "styleOverrides": {
+          "boxShadow": "shadow/inner-small"
+        }
+      },
+      "shadow-inner-medium": {
+        "styleOverrides": {
+          "boxShadow": "shadow/inner-medium"
+        }
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "Image",
+      "propsMapping": {
+        "aspectRatio": "scale",
+        "size": "size",
+        "layout": "layout",
+        "shape": "borderRadius",
+        "fit": "objectFit",
+        "shadow": "innerShadow"
+      }
+    }
+  },
+  "video": {
+    "component": "Video",
+    "description": "Video component for displaying video content",
+    "variants": {
+      "controls": {
+        "type": "enum",
+        "values": [
+          "Default",
+          "Minimal",
+          "Hidden"
+        ],
+        "default": "Default"
+      }
+    },
+    "properties": {
+      "src": {
+        "type": "string",
+        "description": "Video source URL"
+      },
+      "autoplay": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether video plays automatically"
+      },
+      "loop": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether video loops"
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/0",
+      "gap": "spacing/0",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "100%",
+        "height": "auto"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "Video",
+      "propsMapping": {
+        "controls": "controls"
+      }
+    }
+  },
+  "tag": {
+    "component": "Tag",
+    "description": "Tag component for displaying labels or tags with various sizes, colors, and styles",
+    "variants": {
+      "size": {
+        "type": "enum",
+        "values": [
+          "s",
+          "m"
+        ],
+        "default": "m",
+        "description": "Tag size: s (small), m (medium)",
+        "dimensions": {
+          "s": {
+            "width": "auto",
+            "height": 16,
+            "paddingX": 6,
+            "fontSize": 10,
+            "lineHeight": 14
+          },
+          "m": {
+            "width": "auto",
+            "height": 20,
+            "paddingX": 8,
+            "fontSize": 12,
+            "lineHeight": 16
+          }
+        }
+      },
+      "color": {
+        "type": "enum",
+        "values": [
+          "green",
+          "red",
+          "orange",
+          "yellow",
+          "primary",
+          "gold",
+          "government",
+          "black-light"
+        ],
+        "default": "primary",
+        "description": "Tag color theme"
+      },
+      "type": {
+        "type": "enum",
+        "values": [
+          "weak",
+          "strong",
+          "number"
+        ],
+        "default": "strong",
+        "description": "Tag style type: weak (light background), strong (solid background), number (badge with number)"
+      }
+    },
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "Tag text content"
+      },
+      "icon": {
+        "type": "string",
+        "description": "Icon name for tag (optional)"
+      },
+      "showIcon": {
+        "type": "boolean",
+        "default": false,
+        "description": "Whether to show icon"
+      },
+      "number": {
+        "type": "number",
+        "description": "Number for badge type tags"
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/gap-s",
+      "gap": "spacing/gap-xs",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "fit-content",
+        "height": "auto"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      },
+      "weak": {
+        "styleOverrides": {
+          "backgroundColor": "color/bg/gold-weak",
+          "textColor": "color/text/gold"
+        }
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT_SET",
+      "componentName": "Tag",
+      "propsMapping": {
+        "size": "size",
+        "color": "color",
+        "type": "type",
+        "text": "Text",
+        "icon": "icon",
+        "showIcon": "Show Icon"
+      }
+    }
+  },
+  "tabBar": {
+    "component": "TabBar",
+    "description": "Tab bar component for navigation between sections",
+    "variants": {
+      "style": {
+        "type": "enum",
+        "values": [
+          "Default",
+          "Pill"
+        ],
+        "default": "Default"
+      },
+      "position": {
+        "type": "enum",
+        "values": [
+          "Top",
+          "Bottom"
+        ],
+        "default": "Top"
+      }
+    },
+    "properties": {
+      "tabs": {
+        "type": "array",
+        "description": "Array of tab items"
+      },
+      "activeIndex": {
+        "type": "number",
+        "default": 0,
+        "description": "Index of active tab"
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/0",
+      "gap": "spacing/gap-l",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "100%",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "TabBar",
+      "propsMapping": {
+        "style": "variant",
+        "position": "position"
+      }
+    }
+  },
+  "dropDownFiltering": {
+    "component": "DropDownFiltering",
+    "description": "Dropdown filter component for selecting options",
+    "variants": {
+      "style": {
+        "type": "enum",
+        "values": [
+          "Default",
+          "Outline"
+        ],
+        "default": "Default"
+      }
+    },
+    "properties": {
+      "options": {
+        "type": "array",
+        "description": "Array of filter options"
+      },
+      "selected": {
+        "type": "string",
+        "description": "Selected option value"
+      }
+    },
+    "autoLayout": {
+      "direction": "VERTICAL",
+      "padding": "spacing/0",
+      "gap": "spacing/gap-s",
+      "alignment": "stretch",
+      "sizing": {
+        "width": "fit-content",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      },
+      "open": {
+        "styleOverrides": {
+          "borderColor": "color/brand/primary"
+        }
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "DropDownFiltering",
+      "propsMapping": {
+        "style": "variant"
+      }
+    }
+  },
+  "textImg": {
+    "component": "TextImg",
+    "description": "Text with image component for mixed content",
+    "variants": {
+      "layout": {
+        "type": "enum",
+        "values": [
+          "Horizontal",
+          "Vertical"
+        ],
+        "default": "Horizontal"
+      },
+      "alignment": {
+        "type": "enum",
+        "values": [
+          "Left",
+          "Center",
+          "Right"
+        ],
+        "default": "Left"
+      }
+    },
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "Text content"
+      },
+      "imgSrc": {
+        "type": "string",
+        "description": "Image source"
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/gap-m",
+      "gap": "spacing/gap-m",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "100%",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "TextImg",
+      "propsMapping": {
+        "layout": "layout",
+        "alignment": "alignment"
+      }
+    }
+  },
+  "timeline": {
+    "component": "Timeline",
+    "description": "Timeline component for displaying chronological events",
+    "variants": {
+      "orientation": {
+        "type": "enum",
+        "values": [
+          "Vertical",
+          "Horizontal"
+        ],
+        "default": "Vertical"
+      }
+    },
+    "properties": {
+      "items": {
+        "type": "array",
+        "description": "Array of timeline items"
+      }
+    },
+    "autoLayout": {
+      "direction": "VERTICAL",
+      "padding": "spacing/gap-m",
+      "gap": "spacing/gap-l",
+      "alignment": "flex-start",
+      "sizing": {
+        "width": "100%",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "Timeline",
+      "propsMapping": {
+        "orientation": "orientation"
+      }
+    }
+  },
+  "inputSelect": {
+    "component": "InputSelect",
+    "description": "Combined input and select component",
+    "variants": {
+      "style": {
+        "type": "enum",
+        "values": [
+          "Default",
+          "Compact"
+        ],
+        "default": "Default"
+      }
+    },
+    "properties": {
+      "inputPlaceholder": {
+        "type": "string",
+        "description": "Input placeholder text"
+      },
+      "selectOptions": {
+        "type": "array",
+        "description": "Select options array"
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/0",
+      "gap": "spacing/gap-s",
+      "alignment": "stretch",
+      "sizing": {
+        "width": "100%",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "InputSelect",
+      "propsMapping": {
+        "style": "variant"
+      }
+    }
+  },
+  "tips": {
+    "component": "Tips",
+    "description": "Tips component for displaying helpful hints or notifications",
+    "variants": {
+      "type": {
+        "type": "enum",
+        "values": [
+          "Info",
+          "Success",
+          "Warning",
+          "Error"
+        ],
+        "default": "Info"
+      },
+      "position": {
+        "type": "enum",
+        "values": [
+          "Top",
+          "Bottom",
+          "Center"
+        ],
+        "default": "Top"
+      }
+    },
+    "properties": {
+      "text": {
+        "type": "string",
+        "description": "Tip text content"
+      },
+      "dismissible": {
+        "type": "boolean",
+        "default": true,
+        "description": "Whether tip can be dismissed"
+      }
+    },
+    "autoLayout": {
+      "direction": "HORIZONTAL",
+      "padding": "spacing/gap-m",
+      "gap": "spacing/gap-s",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "100%",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "Tips",
+      "propsMapping": {
+        "type": "variant",
+        "position": "position"
+      }
+    }
+  },
+  "emptyState": {
+    "component": "EmptyState",
+    "description": "Empty state component for displaying empty content placeholders",
+    "variants": {
+      "style": {
+        "type": "enum",
+        "values": [
+          "Default",
+          "Minimal"
+        ],
+        "default": "Default"
+      }
+    },
+    "properties": {
+      "icon": {
+        "type": "string",
+        "description": "Icon name for empty state"
+      },
+      "title": {
+        "type": "string",
+        "description": "Title text"
+      },
+      "description": {
+        "type": "string",
+        "description": "Description text"
+      }
+    },
+    "autoLayout": {
+      "direction": "VERTICAL",
+      "padding": "spacing/gap-xl",
+      "gap": "spacing/gap-m",
+      "alignment": "CENTER",
+      "sizing": {
+        "width": "100%",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "EmptyState",
+      "propsMapping": {
+        "style": "variant"
+      }
+    }
+  },
+  "structureComponents": {
+    "component": "StructureComponents",
+    "description": "Structure components for layout and organization",
+    "variants": {
+      "type": {
+        "type": "enum",
+        "values": [
+          "Container",
+          "Section",
+          "Grid"
+        ],
+        "default": "Container"
+      }
+    },
+    "properties": {
+      "children": {
+        "type": "any",
+        "description": "Child components"
+      }
+    },
+    "autoLayout": {
+      "direction": "VERTICAL",
+      "padding": "spacing/gap-m",
+      "gap": "spacing/gap-s",
+      "alignment": "stretch",
+      "sizing": {
+        "width": "100%",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "StructureComponents",
+      "propsMapping": {
+        "type": "variant"
+      }
+    }
+  },
+  "mold": {
+    "component": "Mold",
+    "description": "Mold component for reusable template patterns",
+    "variants": {
+      "type": {
+        "type": "enum",
+        "values": [
+          "Card",
+          "List",
+          "Form"
+        ],
+        "default": "Card"
+      }
+    },
+    "properties": {
+      "data": {
+        "type": "object",
+        "description": "Data object for template"
+      }
+    },
+    "autoLayout": {
+      "direction": "VERTICAL",
+      "padding": "spacing/gap-m",
+      "gap": "spacing/gap-s",
+      "alignment": "stretch",
+      "sizing": {
+        "width": "100%",
+        "height": "fit-content"
+      }
+    },
+    "states": {
+      "default": {
+        "styleOverrides": {}
+      }
+    },
+    "figmaMapping": {
+      "nodeType": "COMPONENT",
+      "componentName": "Mold",
+      "propsMapping": {
+        "type": "variant"
+      }
+    }
+  }
+}
